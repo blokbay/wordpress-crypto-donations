@@ -4,7 +4,7 @@ Tags: crypto donations, donate button, givewp, usdt, bitcoin
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,7 +69,7 @@ Every attribute is optional: the defaults come from Settings > Crypto donations.
 
 * Signed webhooks (HMAC SHA-256, 5 minute tolerance), checked in constant time, with the amount and currency of the donation checked before it is completed.
 * Idempotent payment creation for GiveWP donations: a repeated attempt for the same donation and amount reuses the same payment.
-* Nonce on the donate form and a light limit on failed attempts (expired page, tampered form, refused amount): 60 every 10 minutes from the same address, adjustable with the `blokbay_donations_rate_limit` filter. Valid donations are never counted, so donors behind a shared network address are never blocked. No data stored in cookies.
+* Nonce on the donate form and a light limit on failed attempts (expired page, tampered form, refused amount): 60 every 10 minutes from the same address, adjustable with the `blokbay_donations_rate_limit` filter. Donations started are limited too: 5 every 10 minutes from the same address (`blokbay_donations_new_limit` filter; behind Cloudflare or a local reverse proxy the real visitor address is used). Donations still waiting after 24 hours go to the trash and are restored if the payment arrives later. Only administrators see the donations. No data stored in cookies.
 
 You remain responsible for your fundraising, for the use of the donations and for your obligations towards your donors and the authorities. This plugin does not issue tax receipts.
 
@@ -156,6 +156,11 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 
 == Changelog ==
 
+= 1.1.1 =
+* Security: only administrators can see and manage the crypto donations (donor names and emails).
+* Light limit on donations started from the same address: 5 every 10 minutes (`blokbay_donations_new_limit` filter). Behind Cloudflare or a local reverse proxy the real visitor address is used.
+* Donations still waiting after 24 hours go to the trash; a payment that arrives later restores them and marks them paid.
+
 = 1.1.0 =
 * Connect with Blokbay in one click: a button in the settings signs you in to Blokbay, lets you confirm your wallet address and brings you back with the API keys and the webhook set up. Nothing to copy.
 * Start with just a wallet: enter a wallet address and an email in the settings and press Activate; payments go straight to that wallet.
@@ -171,6 +176,9 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 * First release: crypto donate button (block and shortcode) with suggested amounts, custom amount, purpose and thank-you message; GiveWP gateway for visual builder and option-based forms; signed webhooks; status check when the donor comes back; translations in 15 languages.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Security update: donations visible only to administrators, light limit on new donations, cleanup of unpaid donations.
 
 = 1.1.0 =
 One-click setup with "Connect with Blokbay", a wallet-only start and a status panel. Saved keys keep working.

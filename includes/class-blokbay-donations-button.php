@@ -28,6 +28,7 @@ class Blokbay_Donations_Button {
 	const META_COIN   = '_bbd_coin';
 	const RATE_MAX    = 60;
 	const RATE_WINDOW = 600;
+	const NEW_MAX     = 5;
 
 	/**
 	 * Single instance.
@@ -94,8 +95,19 @@ class Blokbay_Donations_Button {
 				'menu_icon'       => 'dashicons-heart',
 				'supports'        => array( 'title' ),
 				'capability_type' => 'post',
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
-				'map_meta_cap'    => true,
+				// Donor emails: only administrators (manage_options) see and handle the donations.
+				'capabilities'    => array(
+					'create_posts'       => 'do_not_allow',
+					'edit_post'          => 'manage_options',
+					'read_post'          => 'manage_options',
+					'delete_post'        => 'manage_options',
+					'edit_posts'         => 'manage_options',
+					'edit_others_posts'  => 'manage_options',
+					'delete_posts'       => 'manage_options',
+					'publish_posts'      => 'manage_options',
+					'read_private_posts' => 'manage_options',
+				),
+				'map_meta_cap'    => false,
 				'rewrite'         => false,
 				'query_var'       => false,
 			)
@@ -490,17 +502,82 @@ class Blokbay_Donations_Button {
 	}
 
 	/**
-	 * Address of the visitor, used only (hashed) for the light limit on attempts.
+	 * Published Cloudflare ranges: only from these addresses the CF-Connecting-IP header is trusted.
+	 */
+	const CF_RANGES = array( '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22', '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32' );
+
+	/**
+	 * True when an address is inside a CIDR range (IPv4 or IPv6).
+	 *
+	 * @param string $ip   Address.
+	 * @param string $cidr Range.
+	 * @return bool
+	 */
+	public static function in_range( $ip, $cidr ) {
+		list( $net, $bits ) = explode( '/', $cidr );
+		$a                  = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		$b                  = @inet_pton( $net ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( false === $a || false === $b || strlen( $a ) !== strlen( $b ) ) {
+			return false;
+		}
+		$bits  = (int) $bits;
+		$bytes = intdiv( $bits, 8 );
+		if ( substr( $a, 0, $bytes ) !== substr( $b, 0, $bytes ) ) {
+			return false;
+		}
+		$rest = $bits % 8;
+		return 0 === $rest || 0 === ( ( ord( $a[ $bytes ] ) ^ ord( $b[ $bytes ] ) ) & ( 0xFF << ( 8 - $rest ) ) & 0xFF );
+	}
+
+	/**
+	 * Address of the visitor for the light limits. Behind Cloudflare (REMOTE_ADDR in its ranges) the CF-Connecting-IP header; behind a
+	 * local proxy (REMOTE_ADDR private or reserved) the last public address of X-Forwarded-For. Otherwise REMOTE_ADDR: headers sent
+	 * straight by the visitor are never trusted.
+	 *
+	 * @param array $server Server variables.
+	 * @return string
+	 */
+	public static function ip_from( array $server ) {
+		$get    = static function ( $key ) use ( $server ) {
+			return isset( $server[ $key ] ) && is_string( $server[ $key ] ) ? trim( $server[ $key ] ) : '';
+		};
+		$public = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
+		$remote = $get( 'REMOTE_ADDR' );
+		if ( false === filter_var( $remote, FILTER_VALIDATE_IP ) ) {
+			return $remote;
+		}
+		foreach ( self::CF_RANGES as $range ) {
+			if ( self::in_range( $remote, $range ) ) {
+				$cf = $get( 'HTTP_CF_CONNECTING_IP' );
+				return false !== filter_var( $cf, FILTER_VALIDATE_IP ) ? $cf : $remote;
+			}
+		}
+		if ( false === filter_var( $remote, FILTER_VALIDATE_IP, $public ) ) {
+			foreach ( array_reverse( array_map( 'trim', explode( ',', $get( 'HTTP_X_FORWARDED_FOR' ) ) ) ) as $ip ) {
+				if ( false !== filter_var( $ip, FILTER_VALIDATE_IP, $public ) ) {
+					return $ip;
+				}
+			}
+			$real = $get( 'HTTP_X_REAL_IP' );
+			if ( false !== filter_var( $real, FILTER_VALIDATE_IP, $public ) ) {
+				return $real;
+			}
+		}
+		return $remote;
+	}
+
+	/**
+	 * Address of the visitor, used only (hashed) for the light limits.
 	 *
 	 * @return string
 	 */
 	private static function client_ip() {
-		return isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		return self::ip_from( wp_unslash( $_SERVER ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every value is validated as an IP address.
 	}
 
 	/**
 	 * Most failed attempts (expired nonce, tampered settings, refused amount) allowed from one address every RATE_WINDOW seconds.
-	 * Valid donations are never counted, so many donors behind one shared proxy address are never blocked.
+	 * Valid donations have their own light limit (take_new).
 	 *
 	 * @return int
 	 */
@@ -544,6 +621,59 @@ class Blokbay_Donations_Button {
 	}
 
 	/**
+	 * Light limit on donations started from one address every RATE_WINDOW seconds (default 5).
+	 *
+	 * @param string $ip Visitor address.
+	 * @return bool True when one more donation can be started (and it is counted).
+	 */
+	private static function take_new( $ip ) {
+		$key = self::rate_key( $ip ) . '_new';
+		$n   = (int) get_transient( $key );
+		if ( $n >= max( 1, (int) apply_filters( 'blokbay_donations_new_limit', self::NEW_MAX ) ) ) {
+			return false;
+		}
+		set_transient( $key, $n + 1, self::RATE_WINDOW );
+		return true;
+	}
+
+	/**
+	 * Moves to the trash (recoverable) the donations still waiting after 24 hours; at most once an hour. A payment that arrives
+	 * later still finds its donation and restores it.
+	 */
+	public static function cleanup() {
+		if ( get_transient( 'bbd_cleanup' ) || ! function_exists( 'get_posts' ) ) {
+			return;
+		}
+		set_transient( 'bbd_cleanup', 1, 3600 );
+		$old = get_posts(
+			array(
+				'post_type'   => self::CPT,
+				'post_status' => 'publish',
+				'fields'      => 'ids',
+				'numberposts' => 100,
+				'date_query'  => array( array( 'before' => '24 hours ago' ) ),
+				'meta_key'    => self::META_STATUS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'  => 'pending', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			)
+		);
+		foreach ( $old as $old_id ) {
+			wp_trash_post( $old_id );
+		}
+	}
+
+	/**
+	 * Brings back from the trash a donation that the cleanup had moved there, when a late payment arrives for it.
+	 *
+	 * @param int $id Donation id.
+	 */
+	private static function restore( $id ) {
+		if ( function_exists( 'get_post_status' ) && 'trash' === get_post_status( $id ) ) {
+			wp_untrash_post( $id );
+			wp_publish_post( $id );
+		}
+	}
+
+	/**
 	 * Records the donation and creates the Blokbay payment.
 	 *
 	 * @param array  $in Cleaned form values (cfg, amount, custom, purpose, email, return).
@@ -573,6 +703,10 @@ class Blokbay_Donations_Button {
 		if ( ! Blokbay_Donations_Settings::ready() ) {
 			return array( 'error' => 'api' );
 		}
+		if ( ! self::take_new( $ip ) ) {
+			return array( 'error' => 'busy' );
+		}
+		self::cleanup();
 		$email = is_email( $in['email'] ) ? $in['email'] : '';
 		$id    = wp_insert_post(
 			array(
@@ -683,12 +817,14 @@ class Blokbay_Donations_Button {
 			);
 			if ( ! Blokbay_Donations_API::matches( $p, $fields ) ) {
 				update_post_meta( $id, self::META_STATUS, 'check' );
+				self::restore( $id );
 				return array( 200, 'amount mismatch' );
 			}
 			if ( 'paid' === $now ) {
 				return array( 200, 'already paid' );
 			}
 			update_post_meta( $id, self::META_STATUS, 'paid' );
+			self::restore( $id );
 			update_post_meta( $id, self::META_TX, isset( $p['tx'] ) ? $p['tx'] : '' );
 			update_post_meta( $id, self::META_COIN, trim( ( isset( $p['coin'] ) ? $p['coin'] : '' ) . ' ' . ( isset( $p['network'] ) ? $p['network'] : '' ) ) );
 			/**
