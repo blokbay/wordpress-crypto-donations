@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Blokbay Crypto Donations 1.0.0\n"
+"Project-Id-Version: Blokbay Crypto Donations 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blokbay-crypto-donations\n"
 "POT-Creation-Date: 2026-12-01 12:00+0000\n"
 "PO-Revision-Date: 2026-12-01 12:00+0000\n"
@@ -366,8 +366,8 @@ msgid "Crypto (Blokbay)"
 msgstr "क्रिप्टो (Blokbay)"
 
 #: includes/class-blokbay-give-gateway.php:65
-msgid "Crypto (USDT, USDC, BTC)"
-msgstr "क्रिप्टो (USDT, USDC, BTC)"
+msgid "Crypto (USDT, USDC, ETH, BTC, SOL)"
+msgstr "क्रिप्टो (USDT, USDC, ETH, BTC, SOL)"
 
 #. translators: %s: list of accepted currencies.
 #: includes/class-blokbay-give-gateway.php:127

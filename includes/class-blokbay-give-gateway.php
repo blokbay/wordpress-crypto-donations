@@ -62,7 +62,7 @@ class Blokbay_Give_Gateway extends PaymentGateway {
 	 * @return string
 	 */
 	public function getPaymentMethodLabel(): string { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid -- method defined by GiveWP.
-		return __( 'Crypto (USDT, USDC, BTC)', 'blokbay-crypto-donations' );
+		return __( 'Crypto (USDT, USDC, ETH, BTC, SOL)', 'blokbay-crypto-donations' );
 	}
 
 	/**

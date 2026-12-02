@@ -4,7 +4,7 @@ Tags: crypto donations, donate button, givewp, usdt, bitcoin
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,10 +152,16 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 
 == Changelog ==
 
+= 1.0.1 =
+* The GiveWP payment method label now lists all five coins: "Crypto (USDT, USDC, ETH, BTC, SOL)", in all languages.
+
 = 1.0.0 =
 * First release: crypto donate button (block and shortcode) with suggested amounts, custom amount, purpose and thank-you message; GiveWP gateway for visual builder and option-based forms; signed webhooks; status check when the donor comes back; translations in 15 languages.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+The GiveWP payment method label lists all five accepted coins.
 
 = 1.0.0 =
 First release.
