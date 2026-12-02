@@ -1,0 +1,161 @@
+=== Blokbay Crypto Donations ===
+Contributors: blokbay
+Tags: crypto donations, donate button, givewp, usdt, bitcoin
+Requires at least: 6.7
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Accept crypto donations in WordPress: a donate button and a GiveWP gateway for USDT, USDC, ETH, BTC and SOL, paid straight to your wallet. 1% fee.
+
+== Description ==
+
+Blokbay Crypto Donations lets nonprofits, open source projects, creators and causes accept crypto donations on any WordPress site, in two ways:
+
+* **Crypto donate button** (block and shortcode) for any WordPress site: suggested amounts, a custom amount, an optional purpose and a thank-you message. No donation plugin needed.
+* **GiveWP crypto gateway**: adds "Crypto (Blokbay)" to the payment methods of GiveWP, for forms built with the visual form builder and for the option-based forms.
+
+The donor chooses the coin and the network on a Blokbay payment page with your site name, pays from a connected wallet or by address and QR code from any wallet or exchange, then comes back to your site.
+
+= The donation arrives in your wallet right away =
+
+Blokbay never holds your money. When the donor pays from a connected wallet, each payment is split in the same transaction by a public smart contract on the EVM networks: your organization receives its share in its own wallet the moment the donor pays. When the donor pays by address and QR code, they make two exact transfers, one of them to your address (Bitcoin always works this way). There is no balance on our side, so there are no funds to be held, frozen or released later.
+
+= Simple pricing =
+
+* Fixed fee of 1% of each donation, withheld automatically: your wallet receives 99%.
+* No monthly fee, no setup fee, no fixed cost per donation.
+* The donor pays the network fee of their own transfer.
+
+= No paperwork =
+
+Open your Blokbay account with your email, add your wallet addresses, create your keys and paste them in WordPress. No documents to send.
+
+= Coins and networks =
+
+* USDT and USDC on Ethereum, BNB Smart Chain (BSC), Arbitrum, Polygon and Solana.
+* USDC on Base.
+* ETH on Ethereum, Base and Arbitrum.
+* SOL on Solana.
+* Bitcoin (BTC), for donations from the equivalent of 100 USD.
+
+Amounts are set in USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED; the donor pays in crypto at the current exchange rate.
+
+= Crypto donate button =
+
+Add the "Crypto donate button" block, or the shortcode, to any page or post:
+
+`[blokbay_donate amounts="10,25,50,100" currency="USD" allow_custom="yes" purpose="Clean water, School meals" title="Support our work" button="Donate in crypto"]`
+
+* `amounts`: suggested amounts, separated by commas (up to 8).
+* `currency`: USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED.
+* `allow_custom`: `yes` or `no`, to let donors type their own amount (between the minimum and maximum of the settings).
+* `purpose`: one purpose is shown as text; several purposes, separated by commas, become a list the donor chooses from. The purpose is saved with the donation.
+* `title` and `button`: texts of the form.
+
+Every attribute is optional: the defaults come from Settings > Crypto donations. Currency, amounts and purposes are signed in the form, so a donor cannot change them. Donations are listed under "Crypto donations" in the admin menu, with amount, purpose, status, optional email and blockchain transaction. When the donor comes back, the same page shows your thank-you message; if the confirmation is still on its way, the page checks the payment status with the Blokbay API.
+
+= GiveWP crypto gateway =
+
+* Works with GiveWP 3.x forms (visual form builder) and with option-based forms.
+* The donation stays pending while the donor pays and is marked complete when the signed webhook arrives; the blockchain transaction hash is saved as the transaction id, with a donation note.
+* If the webhook is late, the return to your site checks the payment status with the Blokbay API before showing the GiveWP receipt.
+* An expired payment marks the pending donation as abandoned; a payment that arrives later still completes it, because the funds are already in your wallet.
+* One-time donations. Recurring donations are not supported: crypto transfers are pushed by the donor and cannot be charged automatically.
+
+= Security =
+
+* Signed webhooks (HMAC SHA-256, 5 minute tolerance), checked in constant time, with the amount and currency of the donation checked before it is completed.
+* Idempotent payment creation for GiveWP donations: a repeated attempt for the same donation and amount reuses the same payment.
+* Nonce on the donate form and a light limit on failed attempts (expired page, tampered form, refused amount): 60 every 10 minutes from the same address, adjustable with the `blokbay_donations_rate_limit` filter. Valid donations are never counted, so donors behind a shared network address are never blocked. No data stored in cookies.
+
+You remain responsible for your fundraising, for the use of the donations and for your obligations towards your donors and the authorities. This plugin does not issue tax receipts.
+
+== External services ==
+
+This plugin connects to the Blokbay payments service (https://blokbay.com), which is needed to create and confirm crypto payments. Nothing is sent until a visitor presses the donate button or chooses "Crypto (Blokbay)" in a GiveWP form.
+
+What is sent and when:
+
+* When a donor presses the donate button, the plugin sends to `https://blokbay.com/api/v1/payments`, with your secret key: the amount, the currency, a reference (`bbd-` followed by the id of the donation record), a description (the purpose, or "Donation to" and the site name), the email of the donor only if they typed one, the address of the page to come back to (it contains the id of the donation record and a random key) and the address of the same page for a cancelled payment, with an `Idempotency-Key` header. The donor is then redirected to the Blokbay payment page `https://blokbay.com/pay/<payment id>`.
+* When a donor chooses "Crypto (Blokbay)" in a GiveWP form, the plugin sends the same kind of request with the donation amount and currency, the reference `give-` followed by the donation id, a description with the form title, the email of the donor, the GiveWP return address (signed by GiveWP) and the cancel address, with an `Idempotency-Key` header built from the donation id, its purchase key and the amount.
+* When the donor comes back and the donation is not yet confirmed, the plugin asks `https://blokbay.com/api/v1/payments/<payment id>` for the payment status (no donor data is sent).
+* Blokbay sends signed webhook requests to your site (`https://your-site/?blokbay-donations-listener=1`) when a payment is paid or expires. The plugin only reads them.
+
+No data is sent to any other service, and the plugin does not collect usage statistics.
+
+* Terms of service: https://blokbay.com/terms
+* Privacy policy: https://blokbay.com/privacy
+* API documentation: https://blokbay.com/docs/api
+
+== Installation ==
+
+1. Install the plugin from Plugins > Add New (search "Blokbay crypto donations"), or upload the zip in Plugins > Add New > Upload plugin, then activate it.
+2. Open your Blokbay dashboard at https://blokbay.com/dashboard/gateway ("Payments on your site"): add the wallet addresses of your organization, create the secret key (shown only once) and copy the public key and the webhook signing secret.
+3. In Settings > Crypto donations: paste the secret key, the public key and the webhook signing secret, choose the default currency and suggested amounts, and save.
+4. In the Blokbay dashboard set the webhook URL shown on the settings page (`https://your-site/?blokbay-donations-listener=1`) and press "Send a test event".
+5. Donate button: add the "Crypto donate button" block or the `[blokbay_donate]` shortcode to a page.
+6. GiveWP: in Donations > Settings > Payment Gateways enable "Crypto (Blokbay)", then enable it in your forms.
+7. Make a small real donation (from the equivalent of 1 USD with stablecoins on Polygon or Base the network fee is a few cents). There is no test mode with fake money.
+
+== Frequently Asked Questions ==
+
+= Do I need GiveWP? =
+
+No. The donate button works on any WordPress site. If GiveWP is active, the plugin also adds the crypto gateway to GiveWP. Both use the same keys and the same webhook.
+
+= Does Blokbay hold the donations? =
+
+No. Payments from a connected wallet are split in the same transaction and your share goes straight to your wallet. Payments by address and QR code are two exact transfers made by the donor, one of them to your address. Blokbay has no balance in your name.
+
+= How much does it cost? =
+
+A fixed 1% of each donation, withheld automatically. There is no monthly fee and no fixed cost.
+
+= Do I have to send documents? =
+
+No. You open the account with your email and add your wallet addresses.
+
+= Which currencies can I use for the amounts? =
+
+USD, EUR, GBP, CHF, JPY, CAD, AUD, SGD, HKD or AED. The amount is converted to crypto at the current public exchange rate, locked when the donor chooses the coin.
+
+= Can a donor reverse a donation? =
+
+No. A confirmed blockchain transfer cannot be charged back by the payer. If you want to give a donation back, you send it from your wallet.
+
+= Does it issue tax receipts? =
+
+No. The plugin records the donation and, with GiveWP, the usual GiveWP receipt is shown and sent. Any receipt or statement required where you operate remains your responsibility.
+
+= My pages are cached. Does the donate button still work? =
+
+The form carries a WordPress nonce. If a cached page is older than the nonce lifetime (12 to 24 hours), the donor sees "The page had expired. Please try again." with a fresh form after reload. Exclude the donation page from the cache, or keep its cache time under 12 hours.
+
+= Is there a test mode? =
+
+There is no test mode with fake money, so that a test can never complete real donations. A real donation of 1 USD with USDC on Polygon or Base costs a few cents of network fee.
+
+= Where do I get support? =
+
+Use the support forum of this plugin or write to mail@blokbay.com.
+
+== Screenshots ==
+
+1. The crypto donate button with suggested amounts, custom amount and purpose.
+2. The Blokbay payment page: the donor chooses the coin and pays from their wallet.
+3. "Crypto (Blokbay)" in a GiveWP form.
+4. Settings > Crypto donations.
+5. The list of crypto donations in the admin.
+
+== Changelog ==
+
+= 1.0.0 =
+* First release: crypto donate button (block and shortcode) with suggested amounts, custom amount, purpose and thank-you message; GiveWP gateway for visual builder and option-based forms; signed webhooks; status check when the donor comes back; translations in 15 languages.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+First release.

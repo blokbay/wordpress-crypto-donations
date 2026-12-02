@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blokbay/donate-button",
+	"version": "1.0.0",
+	"title": "Crypto donate button",
+	"category": "widgets",
+	"icon": "heart",
+	"description": "Accept crypto donations (USDT, USDC, ETH, BTC, SOL) with suggested amounts, a custom amount and a purpose.",
+	"keywords": [ "donate", "donation", "crypto", "bitcoin", "usdt" ],
+	"textdomain": "blokbay-crypto-donations",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"amounts": { "type": "string", "default": "" },
+		"currency": { "type": "string", "default": "" },
+		"allowCustom": { "type": "boolean", "default": true },
+		"purpose": { "type": "string", "default": "" },
+		"buttonText": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "blokbay-donations-block-editor",
+	"style": "blokbay-donations"
+}

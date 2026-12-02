@@ -1,0 +1,417 @@
+# Copyright (C) 2026 Blokbay
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Blokbay Crypto Donations 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blokbay-crypto-donations\n"
+"POT-Creation-Date: 2026-12-01 12:00+0000\n"
+"PO-Revision-Date: 2026-12-01 12:00+0000\n"
+"Last-Translator: Blokbay <mail@blokbay.com>\n"
+"Language-Team: Blokbay <mail@blokbay.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi_IN\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: blokbay-crypto-donations\n"
+
+#. Plugin Name of the plugin
+#: blokbay-crypto-donations.php
+msgid "Blokbay Crypto Donations"
+msgstr "Blokbay Crypto Donations"
+
+#. Plugin URI of the plugin
+#: blokbay-crypto-donations.php
+msgid "https://blokbay.com/crypto-payment-gateway"
+msgstr "https://blokbay.com/crypto-payment-gateway"
+
+#. Author of the plugin
+#: blokbay-crypto-donations.php
+msgid "Blokbay"
+msgstr "Blokbay"
+
+#. Author URI of the plugin
+#: blokbay-crypto-donations.php
+msgid "https://blokbay.com"
+msgstr "https://blokbay.com"
+
+#: blokbay-crypto-donations.php:52
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: includes/class-blokbay-donations-button.php:85
+#: includes/class-blokbay-donations-button.php:87
+#: includes/class-blokbay-donations-settings.php:109
+msgid "Crypto donations"
+msgstr "क्रिप्टो दान"
+
+#: includes/class-blokbay-donations-button.php:86
+msgid "Crypto donation"
+msgstr "क्रिप्टो दान"
+
+#: includes/class-blokbay-donations-button.php:88
+msgid "No crypto donations yet."
+msgstr "अभी तक कोई क्रिप्टो दान नहीं।"
+
+#: includes/class-blokbay-donations-button.php:128
+msgid "Donation settings"
+msgstr "दान की सेटिंग्स"
+
+#: includes/class-blokbay-donations-button.php:129
+msgid "Title"
+msgstr "शीर्षक"
+
+#: includes/class-blokbay-donations-button.php:130
+msgid "Suggested amounts (comma separated)"
+msgstr "सुझाई गई राशियाँ (कॉमा से अलग)"
+
+#: includes/class-blokbay-donations-button.php:131
+#: includes/class-blokbay-donations-settings.php:247
+msgid "Currency"
+msgstr "मुद्रा"
+
+#: includes/class-blokbay-donations-button.php:132
+#: includes/class-blokbay-donations-settings.php:262
+msgid "Let donors type their own amount"
+msgstr "दानदाताओं को अपनी राशि लिखने दें"
+
+#: includes/class-blokbay-donations-button.php:133
+msgid "Purpose of the donation"
+msgstr "दान का उद्देश्य"
+
+#: includes/class-blokbay-donations-button.php:134
+msgid "One purpose is shown as text. Several purposes, separated by commas, become a list the donor chooses from."
+msgstr "एक उद्देश्य टेक्स्ट के रूप में दिखता है। कॉमा से अलग कई उद्देश्य एक सूची बन जाते हैं, जिसमें से दानदाता चुनता है।"
+
+#: includes/class-blokbay-donations-button.php:135
+msgid "Button text"
+msgstr "बटन का टेक्स्ट"
+
+#: includes/class-blokbay-donations-button.php:136
+msgid "Leave empty to use the value from Settings > Crypto donations."
+msgstr "सेटिंग्स > क्रिप्टो दान का मान इस्तेमाल करने के लिए खाली छोड़ें।"
+
+#: includes/class-blokbay-donations-button.php:137
+#: includes/class-blokbay-donations-button.php:308
+msgid "Add your Blokbay keys in Settings > Crypto donations to receive donations."
+msgstr "दान पाने के लिए सेटिंग्स > क्रिप्टो दान में अपनी Blokbay कुंजियाँ जोड़ें।"
+
+#: includes/class-blokbay-donations-button.php:303
+msgid "The donation was not completed. You can try again whenever you like."
+msgstr "दान पूरा नहीं हुआ। आप जब चाहें फिर से कोशिश कर सकते हैं।"
+
+#: includes/class-blokbay-donations-button.php:312
+msgid "Donate in crypto"
+msgstr "क्रिप्टो में दान करें"
+
+#: includes/class-blokbay-donations-button.php:329
+msgid "Amount"
+msgstr "राशि"
+
+#. translators: %s: currency code (USD, EUR...).
+#: includes/class-blokbay-donations-button.php:340
+#, php-format
+msgid "Other amount (%s)"
+msgstr "दूसरी राशि (%s)"
+
+#: includes/class-blokbay-donations-button.php:348
+#: includes/class-blokbay-donations-button.php:692
+msgid "Purpose"
+msgstr "उद्देश्य"
+
+#. translators: %s: purpose of the donation chosen by the site owner.
+#: includes/class-blokbay-donations-button.php:359
+#, php-format
+msgid "Purpose: %s"
+msgstr "उद्देश्य: %s"
+
+#: includes/class-blokbay-donations-button.php:365
+msgid "Email (optional)"
+msgstr "ईमेल (वैकल्पिक)"
+
+#: includes/class-blokbay-donations-button.php:370
+msgid "Pay with USDT, USDC, ETH, BTC or SOL from your wallet or an exchange. Your donation goes straight to our wallet."
+msgstr "अपने वॉलेट या एक्सचेंज से USDT, USDC, ETH, BTC या SOL में भुगतान करें। आपका दान सीधे हमारे वॉलेट में आता है।"
+
+#. translators: 1: minimum amount, 2: maximum amount.
+#: includes/class-blokbay-donations-button.php:386
+#, php-format
+msgid "Please choose an amount between %1$s and %2$s."
+msgstr "कृपया %1$s और %2$s के बीच राशि चुनें।"
+
+#: includes/class-blokbay-donations-button.php:388
+msgid "The page had expired. Please try again."
+msgstr "पेज की समय-सीमा खत्म हो गई थी। कृपया फिर से कोशिश करें।"
+
+#: includes/class-blokbay-donations-button.php:390
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr "बहुत ज़्यादा कोशिशें। कुछ मिनट रुककर फिर कोशिश करें।"
+
+#: includes/class-blokbay-donations-button.php:392
+msgid "The crypto payment could not be created. Please try again later."
+msgstr "क्रिप्टो पेमेंट नहीं बन सका। कृपया बाद में कोशिश करें।"
+
+#. translators: 1: amount with currency, 2: purpose (may be empty).
+#: includes/class-blokbay-donations-button.php:524
+#, php-format
+msgid "Donation %1$s %2$s"
+msgstr "दान %1$s %2$s"
+
+#. translators: %s: name of the site.
+#: includes/class-blokbay-donations-button.php:567
+#, php-format
+msgid "Donation to %s"
+msgstr "%s को दान"
+
+#: includes/class-blokbay-donations-button.php:672
+msgid "Thank you for your donation!"
+msgstr "आपके दान के लिए धन्यवाद!"
+
+#. translators: %s: donated amount with currency.
+#: includes/class-blokbay-donations-button.php:675
+#, php-format
+msgid "Your donation of %s has been received."
+msgstr "आपका %s का दान मिल गया है।"
+
+#. translators: %s: donated amount with currency.
+#: includes/class-blokbay-donations-button.php:677
+#, php-format
+msgid "Your donation of %s is being confirmed on the blockchain. This can take a few minutes."
+msgstr "आपके %s के दान की ब्लॉकचेन पर पुष्टि हो रही है। इसमें कुछ मिनट लग सकते हैं।"
+
+#: includes/class-blokbay-donations-button.php:690
+msgid "Donation"
+msgstr "दान"
+
+#: includes/class-blokbay-donations-button.php:691
+msgid "Status"
+msgstr "स्थिति"
+
+#: includes/class-blokbay-donations-button.php:693
+msgid "Email"
+msgstr "ईमेल"
+
+#: includes/class-blokbay-donations-button.php:694
+msgid "Transaction"
+msgstr "लेन-देन"
+
+#: includes/class-blokbay-donations-button.php:695
+msgid "Date"
+msgstr "तारीख"
+
+#: includes/class-blokbay-donations-button.php:709
+msgid "Waiting for payment"
+msgstr "भुगतान का इंतज़ार"
+
+#: includes/class-blokbay-donations-button.php:710
+msgid "Paid"
+msgstr "भुगतान हो गया"
+
+#: includes/class-blokbay-donations-button.php:711
+msgid "Not paid in time"
+msgstr "समय पर भुगतान नहीं हुआ"
+
+#: includes/class-blokbay-donations-button.php:712
+msgid "Check in the Blokbay dashboard"
+msgstr "Blokbay डैशबोर्ड में जाँचें"
+
+#: includes/class-blokbay-donations-give.php:86
+msgid "Donate in crypto: USDT, USDC, ETH, BTC or SOL, from your wallet or an exchange. You will continue on a secure payment page and come back here."
+msgstr "क्रिप्टो में दान करें: USDT, USDC, ETH, BTC या SOL, अपने वॉलेट या एक्सचेंज से। आप एक सुरक्षित पेमेंट पेज पर जाएँगे और फिर यहाँ लौटेंगे।"
+
+#. translators: %s: name of the donation form or of the site.
+#: includes/class-blokbay-donations-give.php:131
+#, php-format
+msgid "Donation: %s"
+msgstr "दान: %s"
+
+#: includes/class-blokbay-donations-give.php:221
+msgid "Waiting for the crypto payment (Blokbay)."
+msgstr "क्रिप्टो पेमेंट का इंतज़ार (Blokbay)।"
+
+#: includes/class-blokbay-donations-give.php:280
+msgid "Blokbay: amount does not match the donation, check it in the Blokbay dashboard."
+msgstr "Blokbay: राशि दान से मेल नहीं खाती, Blokbay डैशबोर्ड में जाँचें।"
+
+#. translators: 1: coin (USDT, USDC, ETH, BTC, SOL), 2: network, 3: transaction hash.
+#: includes/class-blokbay-donations-give.php:295
+#, php-format
+msgid "Blokbay: paid in %1$s on %2$s. Transaction %3$s"
+msgstr "Blokbay: %2$s पर %1$s में भुगतान हुआ। लेन-देन %3$s"
+
+#: includes/class-blokbay-donations-give.php:303
+msgid "Blokbay: the crypto payment was not made in time."
+msgstr "Blokbay: क्रिप्टो पेमेंट समय पर नहीं किया गया।"
+
+#: includes/class-blokbay-donations-settings.php:108
+#: includes/class-blokbay-donations-settings.php:200
+msgid "Crypto donations (Blokbay)"
+msgstr "क्रिप्टो दान (Blokbay)"
+
+#: includes/class-blokbay-donations-settings.php:201
+msgid "Accept donations in USDT, USDC, ETH, BTC and SOL. Each donation goes straight to the wallet of your organization: Blokbay never holds the funds. Fixed fee of 1% per donation, no monthly cost, no documents to send."
+msgstr "USDT, USDC, ETH, BTC और SOL में दान स्वीकार करें। हर दान सीधे आपकी संस्था के वॉलेट में जाता है: Blokbay कभी फंड नहीं रखता। हर दान पर तय 1% फीस, कोई मासिक खर्च नहीं, कोई दस्तावेज़ नहीं भेजना।"
+
+#. translators: %s: address of the Blokbay dashboard.
+#: includes/class-blokbay-donations-settings.php:206
+#, php-format
+msgid "Create your keys in the Blokbay dashboard, \"Payments on your site\": %s"
+msgstr "Blokbay डैशबोर्ड में \"आपकी साइट पर पेमेंट\" में अपनी कुंजियाँ बनाएँ: %s"
+
+#: includes/class-blokbay-donations-settings.php:213
+msgid "Blokbay keys"
+msgstr "Blokbay कुंजियाँ"
+
+#: includes/class-blokbay-donations-settings.php:216
+msgid "Secret key"
+msgstr "सीक्रेट कुंजी"
+
+#: includes/class-blokbay-donations-settings.php:217
+#: includes/class-blokbay-donations-settings.php:226
+msgid "Saved. Leave empty to keep it."
+msgstr "सेव हो गई। इसे रखने के लिए खाली छोड़ें।"
+
+#: includes/class-blokbay-donations-settings.php:220
+msgid "Public key"
+msgstr "पब्लिक कुंजी"
+
+#: includes/class-blokbay-donations-settings.php:222
+msgid "Checked on every webhook."
+msgstr "हर webhook पर जाँची जाती है।"
+
+#: includes/class-blokbay-donations-settings.php:225
+msgid "Webhook signing secret"
+msgstr "Webhook साइनिंग सीक्रेट"
+
+#. translators: %s: webhook address of this site.
+#: includes/class-blokbay-donations-settings.php:231
+#, php-format
+msgid "In Blokbay set the webhook URL to: %s"
+msgstr "Blokbay में webhook URL यह रखें: %s"
+
+#: includes/class-blokbay-donations-settings.php:238
+msgid "API address"
+msgstr "API पता"
+
+#: includes/class-blokbay-donations-settings.php:240
+msgid "Leave as it is."
+msgstr "इसे ऐसे ही रहने दें।"
+
+#: includes/class-blokbay-donations-settings.php:243
+msgid "Donate button"
+msgstr "दान बटन"
+
+#: includes/class-blokbay-donations-settings.php:244
+msgid "Add the \"Crypto donate button\" block, or the shortcode [blokbay_donate], to any page. These are the default values; each block or shortcode can change them."
+msgstr "\"क्रिप्टो दान बटन\" ब्लॉक, या शॉर्टकोड [blokbay_donate], किसी भी पेज पर जोड़ें। ये डिफ़ॉल्ट मान हैं; हर ब्लॉक या शॉर्टकोड इन्हें बदल सकता है।"
+
+#: includes/class-blokbay-donations-settings.php:253
+msgid "Donors pay in crypto at the current exchange rate."
+msgstr "दानदाता मौजूदा विनिमय दर पर क्रिप्टो में भुगतान करते हैं।"
+
+#: includes/class-blokbay-donations-settings.php:256
+msgid "Suggested amounts"
+msgstr "सुझाई गई राशियाँ"
+
+#: includes/class-blokbay-donations-settings.php:258
+msgid "Separated by commas, up to 8. Example: 10,25,50,100"
+msgstr "कॉमा से अलग, अधिकतम 8। उदाहरण: 10,25,50,100"
+
+#: includes/class-blokbay-donations-settings.php:261
+msgid "Custom amount"
+msgstr "अपनी राशि"
+
+#: includes/class-blokbay-donations-settings.php:265
+msgid "Minimum and maximum"
+msgstr "न्यूनतम और अधिकतम"
+
+#: includes/class-blokbay-donations-settings.php:267
+msgid "Maximum"
+msgstr "अधिकतम"
+
+#: includes/class-blokbay-donations-settings.php:268
+msgid "Bitcoin is offered from the equivalent of 100 USD; stablecoins from 1 USD."
+msgstr "Bitcoin 100 USD के बराबर राशि से उपलब्ध है; स्टेबलकॉइन 1 USD से।"
+
+#: includes/class-blokbay-donations-settings.php:271
+msgid "Donor email"
+msgstr "दानदाता का ईमेल"
+
+#: includes/class-blokbay-donations-settings.php:272
+msgid "Show an optional email field"
+msgstr "एक वैकल्पिक ईमेल फ़ील्ड दिखाएँ"
+
+#: includes/class-blokbay-donations-settings.php:275
+msgid "Thank-you message"
+msgstr "धन्यवाद संदेश"
+
+#: includes/class-blokbay-donations-settings.php:277
+msgid "Shown to the donor after the payment. Leave empty for the default message."
+msgstr "भुगतान के बाद दानदाता को दिखाया जाता है। डिफ़ॉल्ट संदेश के लिए खाली छोड़ें।"
+
+#: includes/class-blokbay-donations-settings.php:280
+msgid "GiveWP"
+msgstr "GiveWP"
+
+#: includes/class-blokbay-donations-settings.php:284
+msgid "GiveWP is active: enable \"Crypto (Blokbay)\" in Donations > Settings > Payment Gateways. It works with the visual form builder and with the option-based forms."
+msgstr "GiveWP सक्रिय है: Donations > Settings > Payment Gateways में \"क्रिप्टो (Blokbay)\" चालू करें। यह विज़ुअल फ़ॉर्म बिल्डर और ऑप्शन-आधारित फ़ॉर्म, दोनों के साथ काम करता है।"
+
+#: includes/class-blokbay-donations-settings.php:286
+msgid "If you use GiveWP, this plugin also adds \"Crypto (Blokbay)\" to its payment gateways. GiveWP is not active on this site."
+msgstr "अगर आप GiveWP इस्तेमाल करते हैं, तो यह प्लगइन उसके पेमेंट गेटवे में \"क्रिप्टो (Blokbay)\" भी जोड़ता है। इस साइट पर GiveWP सक्रिय नहीं है।"
+
+#: includes/class-blokbay-give-gateway.php:56
+msgid "Crypto (Blokbay)"
+msgstr "क्रिप्टो (Blokbay)"
+
+#: includes/class-blokbay-give-gateway.php:65
+msgid "Crypto (USDT, USDC, BTC)"
+msgstr "क्रिप्टो (USDT, USDC, BTC)"
+
+#. translators: %s: list of accepted currencies.
+#: includes/class-blokbay-give-gateway.php:127
+#, php-format
+msgid "Crypto donations are available for amounts in %s."
+msgstr "क्रिप्टो दान %s में राशियों के लिए उपलब्ध हैं।"
+
+#: includes/class-blokbay-give-gateway.php:132
+msgid "The crypto payment could not be created. Please try again or choose another method."
+msgstr "क्रिप्टो पेमेंट नहीं बन सका। कृपया फिर से कोशिश करें या कोई दूसरा तरीका चुनें।"
+
+#. Description of the plugin
+#: blokbay-crypto-donations.php
+msgid "Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee."
+msgstr "USDT, USDC, ETH, BTC और SOL में क्रिप्टो दान स्वीकार करें: किसी भी WordPress साइट के लिए दान बटन (शॉर्टकोड और ब्लॉक) और GiveWP के लिए पेमेंट गेटवे। दान सीधे आपके वॉलेट में आते हैं। तय 1% फीस।"
+
+#: blocks/donate/block.json
+msgctxt "block title"
+msgid "Crypto donate button"
+msgstr "क्रिप्टो दान बटन"
+
+#: blocks/donate/block.json
+msgctxt "block description"
+msgid "Accept crypto donations (USDT, USDC, ETH, BTC, SOL) with suggested amounts, a custom amount and a purpose."
+msgstr "सुझाई गई राशियों, अपनी राशि और उद्देश्य के साथ क्रिप्टो दान (USDT, USDC, ETH, BTC, SOL) स्वीकार करें।"
+
+#: blocks/donate/block.json
+msgctxt "block keyword"
+msgid "donate"
+msgstr "दान करें"
+
+#: blocks/donate/block.json
+msgctxt "block keyword"
+msgid "donation"
+msgstr "दान"
+
+#: includes/class-blokbay-donations-button.php
+msgid "This donation was not paid in time and has expired. You can try again whenever you like."
+msgstr "यह दान समय पर नहीं चुकाया गया और इसकी समय-सीमा समाप्त हो गई है। आप जब चाहें फिर से कोशिश कर सकते हैं।"
+
+#: includes/class-blokbay-donations-button.php
+msgid "Make a new donation"
+msgstr "नया दान करें"
+
+#: includes/class-blokbay-donations-button.php
+msgid "The amount is too low: the minimum donation is the equivalent of 1 USD. Please choose a higher amount."
+msgstr "राशि बहुत कम है: न्यूनतम दान 1 USD के बराबर है। कृपया अधिक राशि चुनें।"

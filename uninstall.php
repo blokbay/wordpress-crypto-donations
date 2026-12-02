@@ -1,0 +1,26 @@
+<?php
+/**
+ * Removes the settings of this plugin when it is deleted. The donation records (Crypto donations) and the GiveWP donations stay
+ * untouched, because they are the history of your donations.
+ *
+ * @package Blokbay_Donations
+ * @license GPL-2.0-or-later
+ */
+
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+
+if ( is_multisite() ) {
+	$blokbay_donations_site_ids = get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	);
+	foreach ( $blokbay_donations_site_ids as $blokbay_donations_site_id ) {
+		switch_to_blog( (int) $blokbay_donations_site_id );
+		delete_option( 'blokbay_donations' );
+		restore_current_blog();
+	}
+} else {
+	delete_option( 'blokbay_donations' );
+}

@@ -1,0 +1,19 @@
+/* Blokbay Crypto Donations: donate button. Inherits the fonts and colors of the theme. */
+.bbd-form{max-width:32rem;margin:1.5em 0;padding:1.25em;border:1px solid rgba(0,0,0,.15);border-radius:10px}
+.bbd-form p{margin:0 0 .9em}
+.bbd-title{font-weight:600;font-size:1.15em}
+.bbd-amounts{border:0;margin:0 0 .9em;padding:0;display:flex;flex-wrap:wrap;gap:.5em}
+.bbd-amounts legend{width:100%;margin-bottom:.4em;font-weight:600}
+.bbd-amount{position:relative}
+.bbd-amount input{position:absolute;opacity:0;width:1px;height:1px}
+.bbd-amount span{display:inline-block;min-width:4.5em;padding:.55em .9em;border:1px solid rgba(0,0,0,.25);border-radius:8px;text-align:center;cursor:pointer}
+.bbd-amount input:checked+span{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor;font-weight:600}
+.bbd-amount input:focus-visible+span{outline:2px solid currentColor;outline-offset:2px}
+.bbd-custom label,.bbd-purpose label,.bbd-email label{display:block;margin-bottom:.3em;font-weight:600}
+.bbd-custom input,.bbd-purpose select,.bbd-email input{width:100%;max-width:100%;box-sizing:border-box}
+.bbd-submit button{width:100%;padding:.75em 1em;font-weight:600;cursor:pointer}
+.bbd-note{font-size:.85em;opacity:.8;margin-bottom:0}
+.bbd-notice{padding:.6em .8em;border-left:3px solid #b32d2e;background:rgba(179,45,46,.06)}
+.bbd-thanks{max-width:32rem;margin:1.5em 0;padding:1.25em;border-left:4px solid #2e7d32;background:rgba(46,125,50,.06)}
+.bbd-thanks-title{font-weight:600;font-size:1.15em;margin:0 0 .4em}
+.bbd-thanks p:last-child{margin-bottom:0}
