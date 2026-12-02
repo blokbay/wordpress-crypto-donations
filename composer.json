@@ -1,10 +1,10 @@
 {
   "name": "blokbay/wordpress-crypto-donations",
-  "description": "Accept crypto donations on WordPress (USDT, USDC, Bitcoin, ETH, SOL) with a donate button or a GiveWP gateway, straight to your wallet. 1% fee.",
+  "description": "Crypto donations for WordPress and GiveWP by Blokbay, a decentralized crypto payment gateway: accept USDT, USDC, ETH, BTC and SOL straight to your own wallet.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "homepage": "https://blokbay.com/crypto-payment-gateway/crypto-donations",
-  "keywords": ["crypto donations", "givewp", "donate button", "wordpress", "usdt", "usdc", "bitcoin"],
+  "keywords": ["crypto donations", "givewp", "donate button", "wordpress", "usdt", "usdc", "bitcoin", "decentralized crypto payment gateway", "non-custodial", "crypto payments"],
   "authors": [{"name": "Blokbay", "email": "mail@blokbay.com", "homepage": "https://blokbay.com"}],
   "support": {"email": "mail@blokbay.com", "docs": "https://blokbay.com/crypto-payment-gateway/crypto-donations"},
   "require": {"php": ">=7.4", "composer/installers": "^1.0 || ^2.0"}
