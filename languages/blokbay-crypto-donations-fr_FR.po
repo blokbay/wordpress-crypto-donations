@@ -1,16 +1,14 @@
-# Copyright (C) 2026 Blokbay
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Blokbay Crypto Donations 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blokbay-crypto-donations\n"
-"POT-Creation-Date: 2026-12-01 12:00+0000\n"
-"PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Last-Translator: Blokbay <mail@blokbay.com>\n"
 "Language-Team: Blokbay <mail@blokbay.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01 12:00+0000\n"
+"PO-Revision-Date: 2026-12-01 12:00+0000\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: blokbay-crypto-donations\n"
@@ -35,13 +33,13 @@ msgstr "Blokbay"
 msgid "https://blokbay.com"
 msgstr "https://blokbay.com"
 
-#: blokbay-crypto-donations.php:52
+#: blokbay-crypto-donations.php:69
 msgid "Settings"
 msgstr "Réglages"
 
 #: includes/class-blokbay-donations-button.php:85
 #: includes/class-blokbay-donations-button.php:87
-#: includes/class-blokbay-donations-settings.php:109
+#: includes/class-blokbay-donations-settings.php:139
 msgid "Crypto donations"
 msgstr "Dons en crypto"
 
@@ -66,12 +64,12 @@ msgid "Suggested amounts (comma separated)"
 msgstr "Montants suggérés (séparés par des virgules)"
 
 #: includes/class-blokbay-donations-button.php:131
-#: includes/class-blokbay-donations-settings.php:247
+#: includes/class-blokbay-donations-settings.php:278
 msgid "Currency"
 msgstr "Devise"
 
 #: includes/class-blokbay-donations-button.php:132
-#: includes/class-blokbay-donations-settings.php:262
+#: includes/class-blokbay-donations-settings.php:293
 msgid "Let donors type their own amount"
 msgstr "Laisser les donateurs saisir leur montant"
 
@@ -115,7 +113,7 @@ msgid "Other amount (%s)"
 msgstr "Autre montant (%s)"
 
 #: includes/class-blokbay-donations-button.php:348
-#: includes/class-blokbay-donations-button.php:692
+#: includes/class-blokbay-donations-button.php:760
 msgid "Purpose"
 msgstr "Objet"
 
@@ -134,230 +132,232 @@ msgid "Pay with USDT, USDC, ETH, BTC or SOL from your wallet or an exchange. You
 msgstr "Paie en USDT, USDC, ETH, BTC ou SOL depuis ton wallet ou un exchange. Ton don arrive directement sur notre wallet."
 
 #. translators: 1: minimum amount, 2: maximum amount.
-#: includes/class-blokbay-donations-button.php:386
+#: includes/class-blokbay-donations-button.php:390
 #, php-format
 msgid "Please choose an amount between %1$s and %2$s."
 msgstr "Choisis un montant entre %1$s et %2$s."
 
-#: includes/class-blokbay-donations-button.php:388
+#: includes/class-blokbay-donations-button.php:394
 msgid "The page had expired. Please try again."
 msgstr "La page avait expiré. Réessaie."
 
-#: includes/class-blokbay-donations-button.php:390
+#: includes/class-blokbay-donations-button.php:396
 msgid "Too many attempts. Please wait a few minutes and try again."
 msgstr "Trop de tentatives. Patiente quelques minutes et réessaie."
 
-#: includes/class-blokbay-donations-button.php:392
+#: includes/class-blokbay-donations-button.php:398
 msgid "The crypto payment could not be created. Please try again later."
 msgstr "Le paiement en crypto n'a pas pu être créé. Réessaie plus tard."
 
 #. translators: 1: amount with currency, 2: purpose (may be empty).
-#: includes/class-blokbay-donations-button.php:524
+#: includes/class-blokbay-donations-button.php:582
 #, php-format
 msgid "Donation %1$s %2$s"
 msgstr "Don %1$s %2$s"
 
 #. translators: %s: name of the site.
-#: includes/class-blokbay-donations-button.php:567
+#: includes/class-blokbay-donations-button.php:630
 #, php-format
 msgid "Donation to %s"
 msgstr "Don à %s"
 
-#: includes/class-blokbay-donations-button.php:672
+#: includes/class-blokbay-donations-button.php:740
 msgid "Thank you for your donation!"
 msgstr "Merci pour ton don !"
 
 #. translators: %s: donated amount with currency.
-#: includes/class-blokbay-donations-button.php:675
+#: includes/class-blokbay-donations-button.php:743
 #, php-format
 msgid "Your donation of %s has been received."
 msgstr "Ton don de %s a bien été reçu."
 
 #. translators: %s: donated amount with currency.
-#: includes/class-blokbay-donations-button.php:677
+#: includes/class-blokbay-donations-button.php:745
 #, php-format
 msgid "Your donation of %s is being confirmed on the blockchain. This can take a few minutes."
 msgstr "Ton don de %s est en cours de confirmation sur la blockchain. Cela peut prendre quelques minutes."
 
-#: includes/class-blokbay-donations-button.php:690
+#: includes/class-blokbay-donations-button.php:758
 msgid "Donation"
 msgstr "Don"
 
-#: includes/class-blokbay-donations-button.php:691
+#: includes/class-blokbay-donations-button.php:759
+#: includes/class-blokbay-donations-connect.php:513
 msgid "Status"
 msgstr "Statut"
 
-#: includes/class-blokbay-donations-button.php:693
+#: includes/class-blokbay-donations-button.php:761
+#: includes/class-blokbay-donations-connect.php:581
 msgid "Email"
 msgstr "E-mail"
 
-#: includes/class-blokbay-donations-button.php:694
+#: includes/class-blokbay-donations-button.php:762
 msgid "Transaction"
 msgstr "Transaction"
 
-#: includes/class-blokbay-donations-button.php:695
+#: includes/class-blokbay-donations-button.php:763
 msgid "Date"
 msgstr "Date"
 
-#: includes/class-blokbay-donations-button.php:709
+#: includes/class-blokbay-donations-button.php:777
 msgid "Waiting for payment"
 msgstr "En attente de paiement"
 
-#: includes/class-blokbay-donations-button.php:710
+#: includes/class-blokbay-donations-button.php:778
 msgid "Paid"
 msgstr "Payé"
 
-#: includes/class-blokbay-donations-button.php:711
+#: includes/class-blokbay-donations-button.php:779
 msgid "Not paid in time"
 msgstr "Non payé à temps"
 
-#: includes/class-blokbay-donations-button.php:712
+#: includes/class-blokbay-donations-button.php:780
 msgid "Check in the Blokbay dashboard"
 msgstr "Vérifie dans le tableau de bord Blokbay"
 
-#: includes/class-blokbay-donations-give.php:86
+#: includes/class-blokbay-donations-give.php:93
 msgid "Donate in crypto: USDT, USDC, ETH, BTC or SOL, from your wallet or an exchange. You will continue on a secure payment page and come back here."
 msgstr "Fais un don en crypto : USDT, USDC, ETH, BTC ou SOL, depuis ton wallet ou un exchange. Tu continueras sur une page de paiement sécurisée puis reviendras ici."
 
 #. translators: %s: name of the donation form or of the site.
-#: includes/class-blokbay-donations-give.php:131
+#: includes/class-blokbay-donations-give.php:138
 #, php-format
 msgid "Donation: %s"
 msgstr "Don : %s"
 
-#: includes/class-blokbay-donations-give.php:221
+#: includes/class-blokbay-donations-give.php:234
 msgid "Waiting for the crypto payment (Blokbay)."
 msgstr "En attente du paiement en crypto (Blokbay)."
 
-#: includes/class-blokbay-donations-give.php:280
+#: includes/class-blokbay-donations-give.php:293
 msgid "Blokbay: amount does not match the donation, check it in the Blokbay dashboard."
 msgstr "Blokbay : le montant ne correspond pas au don, vérifie-le dans le tableau de bord Blokbay."
 
 #. translators: 1: coin (USDT, USDC, ETH, BTC, SOL), 2: network, 3: transaction hash.
-#: includes/class-blokbay-donations-give.php:295
+#: includes/class-blokbay-donations-give.php:308
 #, php-format
 msgid "Blokbay: paid in %1$s on %2$s. Transaction %3$s"
 msgstr "Blokbay : payé en %1$s sur %2$s. Transaction %3$s"
 
-#: includes/class-blokbay-donations-give.php:303
+#: includes/class-blokbay-donations-give.php:316
 msgid "Blokbay: the crypto payment was not made in time."
 msgstr "Blokbay : le paiement en crypto n'a pas été effectué à temps."
 
-#: includes/class-blokbay-donations-settings.php:108
-#: includes/class-blokbay-donations-settings.php:200
+#: includes/class-blokbay-donations-settings.php:138
+#: includes/class-blokbay-donations-settings.php:230
 msgid "Crypto donations (Blokbay)"
 msgstr "Dons en crypto (Blokbay)"
 
-#: includes/class-blokbay-donations-settings.php:201
+#: includes/class-blokbay-donations-settings.php:231
 msgid "Accept donations in USDT, USDC, ETH, BTC and SOL. Each donation goes straight to the wallet of your organization: Blokbay never holds the funds. Fixed fee of 1% per donation, no monthly cost, no documents to send."
 msgstr "Accepte des dons en USDT, USDC, ETH, BTC et SOL. Chaque don arrive directement sur le wallet de ton organisation : Blokbay ne détient jamais les fonds. Frais fixes de 1 % par don, aucun coût mensuel, aucun document à envoyer."
 
 #. translators: %s: address of the Blokbay dashboard.
-#: includes/class-blokbay-donations-settings.php:206
+#: includes/class-blokbay-donations-settings.php:236
 #, php-format
 msgid "Create your keys in the Blokbay dashboard, \"Payments on your site\": %s"
 msgstr "Crée tes clés dans le tableau de bord Blokbay, « Paiements sur ton site » : %s"
 
-#: includes/class-blokbay-donations-settings.php:213
+#: includes/class-blokbay-donations-settings.php:244
 msgid "Blokbay keys"
 msgstr "Clés Blokbay"
 
-#: includes/class-blokbay-donations-settings.php:216
+#: includes/class-blokbay-donations-settings.php:247
 msgid "Secret key"
 msgstr "Clé secrète"
 
-#: includes/class-blokbay-donations-settings.php:217
-#: includes/class-blokbay-donations-settings.php:226
+#: includes/class-blokbay-donations-settings.php:248
+#: includes/class-blokbay-donations-settings.php:257
 msgid "Saved. Leave empty to keep it."
 msgstr "Enregistrée. Laisse vide pour la conserver."
 
-#: includes/class-blokbay-donations-settings.php:220
+#: includes/class-blokbay-donations-settings.php:251
 msgid "Public key"
 msgstr "Clé publique"
 
-#: includes/class-blokbay-donations-settings.php:222
+#: includes/class-blokbay-donations-settings.php:253
 msgid "Checked on every webhook."
 msgstr "Vérifiée à chaque webhook."
 
-#: includes/class-blokbay-donations-settings.php:225
+#: includes/class-blokbay-donations-settings.php:256
 msgid "Webhook signing secret"
 msgstr "Secret de signature du webhook"
 
 #. translators: %s: webhook address of this site.
-#: includes/class-blokbay-donations-settings.php:231
+#: includes/class-blokbay-donations-settings.php:262
 #, php-format
 msgid "In Blokbay set the webhook URL to: %s"
 msgstr "Dans Blokbay, indique cette URL de webhook : %s"
 
-#: includes/class-blokbay-donations-settings.php:238
+#: includes/class-blokbay-donations-settings.php:269
 msgid "API address"
 msgstr "Adresse de l'API"
 
-#: includes/class-blokbay-donations-settings.php:240
+#: includes/class-blokbay-donations-settings.php:271
 msgid "Leave as it is."
 msgstr "Laisse tel quel."
 
-#: includes/class-blokbay-donations-settings.php:243
+#: includes/class-blokbay-donations-settings.php:274
 msgid "Donate button"
 msgstr "Bouton de don"
 
-#: includes/class-blokbay-donations-settings.php:244
+#: includes/class-blokbay-donations-settings.php:275
 msgid "Add the \"Crypto donate button\" block, or the shortcode [blokbay_donate], to any page. These are the default values; each block or shortcode can change them."
 msgstr "Ajoute le bloc « Bouton de don en crypto », ou le shortcode [blokbay_donate], à n'importe quelle page. Voici les valeurs par défaut ; chaque bloc ou shortcode peut les modifier."
 
-#: includes/class-blokbay-donations-settings.php:253
+#: includes/class-blokbay-donations-settings.php:284
 msgid "Donors pay in crypto at the current exchange rate."
 msgstr "Les donateurs paient en crypto au taux de change du moment."
 
-#: includes/class-blokbay-donations-settings.php:256
+#: includes/class-blokbay-donations-settings.php:287
 msgid "Suggested amounts"
 msgstr "Montants suggérés"
 
-#: includes/class-blokbay-donations-settings.php:258
+#: includes/class-blokbay-donations-settings.php:289
 msgid "Separated by commas, up to 8. Example: 10,25,50,100"
 msgstr "Séparés par des virgules, jusqu'à 8. Exemple : 10,25,50,100"
 
-#: includes/class-blokbay-donations-settings.php:261
+#: includes/class-blokbay-donations-settings.php:292
 msgid "Custom amount"
 msgstr "Montant libre"
 
-#: includes/class-blokbay-donations-settings.php:265
+#: includes/class-blokbay-donations-settings.php:296
 msgid "Minimum and maximum"
 msgstr "Minimum et maximum"
 
-#: includes/class-blokbay-donations-settings.php:267
+#: includes/class-blokbay-donations-settings.php:298
 msgid "Maximum"
 msgstr "Maximum"
 
-#: includes/class-blokbay-donations-settings.php:268
+#: includes/class-blokbay-donations-settings.php:299
 msgid "Bitcoin is offered from the equivalent of 100 USD; stablecoins from 1 USD."
 msgstr "Bitcoin est proposé à partir de l'équivalent de 100 USD ; les stablecoins à partir de 1 USD."
 
-#: includes/class-blokbay-donations-settings.php:271
+#: includes/class-blokbay-donations-settings.php:302
 msgid "Donor email"
 msgstr "E-mail du donateur"
 
-#: includes/class-blokbay-donations-settings.php:272
+#: includes/class-blokbay-donations-settings.php:303
 msgid "Show an optional email field"
 msgstr "Afficher un champ e-mail facultatif"
 
-#: includes/class-blokbay-donations-settings.php:275
+#: includes/class-blokbay-donations-settings.php:306
 msgid "Thank-you message"
 msgstr "Message de remerciement"
 
-#: includes/class-blokbay-donations-settings.php:277
+#: includes/class-blokbay-donations-settings.php:308
 msgid "Shown to the donor after the payment. Leave empty for the default message."
 msgstr "Affiché au donateur après le paiement. Laisse vide pour le message par défaut."
 
-#: includes/class-blokbay-donations-settings.php:280
+#: includes/class-blokbay-donations-settings.php:311
 msgid "GiveWP"
 msgstr "GiveWP"
 
-#: includes/class-blokbay-donations-settings.php:284
+#: includes/class-blokbay-donations-settings.php:315
 msgid "GiveWP is active: enable \"Crypto (Blokbay)\" in Donations > Settings > Payment Gateways. It works with the visual form builder and with the option-based forms."
 msgstr "GiveWP est actif : active « Crypto (Blokbay) » dans Dons > Réglages > Passerelles de paiement. Fonctionne avec le constructeur visuel de formulaires et avec les formulaires à options."
 
-#: includes/class-blokbay-donations-settings.php:286
+#: includes/class-blokbay-donations-settings.php:317
 msgid "If you use GiveWP, this plugin also adds \"Crypto (Blokbay)\" to its payment gateways. GiveWP is not active on this site."
 msgstr "Si tu utilises GiveWP, ce plugin ajoute aussi « Crypto (Blokbay) » à ses passerelles de paiement. GiveWP n'est pas actif sur ce site."
 
@@ -370,12 +370,12 @@ msgid "Crypto (USDT, USDC, ETH, BTC, SOL)"
 msgstr "Crypto (USDT, USDC, ETH, BTC, SOL)"
 
 #. translators: %s: list of accepted currencies.
-#: includes/class-blokbay-give-gateway.php:127
+#: includes/class-blokbay-give-gateway.php:135
 #, php-format
 msgid "Crypto donations are available for amounts in %s."
 msgstr "Les dons en crypto sont disponibles pour les montants en %s."
 
-#: includes/class-blokbay-give-gateway.php:132
+#: includes/class-blokbay-give-gateway.php:144
 msgid "The crypto payment could not be created. Please try again or choose another method."
 msgstr "Le paiement en crypto n'a pas pu être créé. Réessaie ou choisis un autre moyen."
 
@@ -404,14 +404,219 @@ msgctxt "block keyword"
 msgid "donation"
 msgstr "don"
 
-#: includes/class-blokbay-donations-button.php
+#: includes/class-blokbay-donations-button.php:735
 msgid "This donation was not paid in time and has expired. You can try again whenever you like."
 msgstr "Ce don n’a pas été payé à temps et a expiré. Tu peux réessayer quand tu veux."
 
-#: includes/class-blokbay-donations-button.php
+#: includes/class-blokbay-donations-button.php:735
 msgid "Make a new donation"
 msgstr "Faire un nouveau don"
 
-#: includes/class-blokbay-donations-button.php
+#: includes/class-blokbay-donations-button.php:408
 msgid "The amount is too low: the minimum donation is the equivalent of 1 USD. Please choose a higher amount."
 msgstr "Le montant est trop bas : le don minimum équivaut à 1 USD. Choisis un montant plus élevé."
+
+#: includes/class-blokbay-donations-connect.php:176
+msgid "Sorry, you are not allowed to do that."
+msgstr "Désolé, tu n'as pas l'autorisation de faire cela."
+
+#: includes/class-blokbay-donations-connect.php:430
+msgid "OK:"
+msgstr "OK :"
+
+#: includes/class-blokbay-donations-connect.php:430
+msgid "To do:"
+msgstr "À faire :"
+
+#: includes/class-blokbay-donations-connect.php:454
+msgid "Blokbay does not accept the saved secret key (it was replaced or mistyped): payments cannot be created."
+msgstr "Blokbay n'accepte pas la clé secrète enregistrée (elle a été remplacée ou mal saisie) : les paiements ne peuvent pas être créés."
+
+#. translators: %s: host name of another site.
+#: includes/class-blokbay-donations-connect.php:454
+#: includes/class-blokbay-donations-connect.php:482
+#: includes/class-blokbay-donations-connect.php:485
+#: includes/class-blokbay-donations-connect.php:569
+msgid "Connect again"
+msgstr "Reconnecter"
+
+#: includes/class-blokbay-donations-connect.php:456
+msgid "Blokbay could not be reached right now, so the status cannot be shown. Reload this page in a minute."
+msgstr "Blokbay est injoignable pour le moment, l'état ne peut donc pas être affiché. Recharge cette page dans une minute."
+
+#: includes/class-blokbay-donations-connect.php:460
+msgid "Connected: the API keys are valid."
+msgstr "Connecté : les clés API sont valides."
+
+#. translators: %s: list of coins, for example "USDT, USDC, ETH".
+#: includes/class-blokbay-donations-connect.php:471
+#, php-format
+msgid "Wallet set: your customers can pay with %s."
+msgstr "Wallet configuré : tes clients peuvent payer avec %s."
+
+#: includes/class-blokbay-donations-connect.php:473
+msgid "No wallet address yet: customers cannot pay until you add the address where you want to be paid."
+msgstr "Pas encore d'adresse de wallet : les clients ne peuvent pas payer tant que tu n'as pas ajouté l'adresse où tu veux être payé."
+
+#: includes/class-blokbay-donations-connect.php:473
+msgid "Add your wallet"
+msgstr "Ajouter ton wallet"
+
+#: includes/class-blokbay-donations-connect.php:482
+msgid "Payment notifications are not set up: Blokbay does not know the address of this site, so payments are confirmed only when the customer comes back."
+msgstr "Les notifications de paiement ne sont pas configurées : Blokbay ne connaît pas l'adresse de ce site, les paiements ne sont donc confirmés que lorsque le client revient."
+
+#. translators: %s: host name of another site.
+#: includes/class-blokbay-donations-connect.php:485
+#, php-format
+msgid "Payment notifications go to another site (%s), not to this site."
+msgstr "Les notifications de paiement vont vers un autre site (%s), pas vers celui-ci."
+
+#. translators: %s: date and time.
+#: includes/class-blokbay-donations-connect.php:488
+#, php-format
+msgid "Payment notifications work: last event received on %s."
+msgstr "Les notifications de paiement fonctionnent : dernier événement reçu le %s."
+
+#: includes/class-blokbay-donations-connect.php:490
+msgid "No payment notification has reached this site yet. Send a test event from your Blokbay dashboard and reload this page."
+msgstr "Aucune notification de paiement n'est encore arrivée sur ce site. Envoie un événement de test depuis ton tableau de bord Blokbay et recharge cette page."
+
+#: includes/class-blokbay-donations-connect.php:490
+msgid "Send a test event"
+msgstr "Envoyer un événement de test"
+
+#. translators: 1: amount, 2: currency, 3: date and time.
+#: includes/class-blokbay-donations-connect.php:498
+#, php-format
+msgid "Last payment received: %1$s %2$s on %3$s."
+msgstr "Dernier paiement reçu : %1$s %2$s le %3$s."
+
+#: includes/class-blokbay-donations-connect.php:500
+msgid "No payment received yet. Make a real test payment of 1 USD and watch it arrive in your wallet."
+msgstr "Aucun paiement reçu pour l'instant. Fais un vrai paiement de test de 1 USD et regarde-le arriver sur ton wallet."
+
+#: includes/class-blokbay-donations-connect.php:515
+msgid "Make a 1 USD test payment"
+msgstr "Faire un paiement de test de 1 USD"
+
+#: includes/class-blokbay-donations-connect.php:528
+msgid "Your site is connected to Blokbay: the keys and the payment notifications are set up."
+msgstr "Ton site est connecté à Blokbay : les clés et les notifications de paiement sont configurées."
+
+#: includes/class-blokbay-donations-connect.php:529
+msgid "Crypto payments are active and go straight to your wallet. We created your Blokbay account: check your inbox to open your dashboard."
+msgstr "Les paiements en crypto sont actifs et arrivent directement sur ton wallet. Nous avons créé ton compte Blokbay : consulte ta boîte mail pour ouvrir ton tableau de bord."
+
+#: includes/class-blokbay-donations-connect.php:530
+msgid "The connection was cancelled. Nothing was changed."
+msgstr "La connexion a été annulée. Rien n'a été modifié."
+
+#: includes/class-blokbay-donations-connect.php:531
+msgid "The connection could not be verified (it expired or was started in another browser). Click the button again."
+msgstr "La connexion n'a pas pu être vérifiée (elle a expiré ou a été lancée dans un autre navigateur). Clique à nouveau sur le bouton."
+
+#: includes/class-blokbay-donations-connect.php:532
+msgid "Blokbay could not complete the connection. Try again in a minute, or paste your API keys in the advanced settings."
+msgstr "Blokbay n'a pas pu terminer la connexion. Réessaie dans une minute, ou colle tes clés API dans les réglages avancés."
+
+#: includes/class-blokbay-donations-connect.php:533
+msgid "This email already has a Blokbay account. Use \"Connect with Blokbay\" to connect this site to it."
+msgstr "Cet email a déjà un compte Blokbay. Utilise « Connect with Blokbay » pour y connecter ce site."
+
+#: includes/class-blokbay-donations-connect.php:534
+msgid "Too many activations from here right now. Use \"Connect with Blokbay\" instead, or try again later."
+msgstr "Trop d'activations depuis ici pour le moment. Utilise plutôt « Connect with Blokbay », ou réessaie plus tard."
+
+#: includes/class-blokbay-donations-connect.php:535
+msgid "The wallet address is not valid: paste an EVM address (0x followed by 40 characters)."
+msgstr "L'adresse du wallet n'est pas valide : colle une adresse EVM (0x suivi de 40 caractères)."
+
+#: includes/class-blokbay-donations-connect.php:536
+msgid "Enter a valid email address."
+msgstr "Saisis une adresse email valide."
+
+#: includes/class-blokbay-donations-connect.php:537
+msgid "One-click activation needs a public https address for this site. Paste your API keys in the advanced settings instead."
+msgstr "L'activation en un clic nécessite une adresse https publique pour ce site. Colle plutôt tes clés API dans les réglages avancés."
+
+#: includes/class-blokbay-donations-connect.php:559
+msgid "Connect with Blokbay"
+msgstr "Connect with Blokbay"
+
+#: includes/class-blokbay-donations-connect.php:563
+msgid "Connected to Blokbay"
+msgstr "Connecté à Blokbay"
+
+#. translators: %s: email address of the Blokbay account.
+#: includes/class-blokbay-donations-connect.php:566
+#, php-format
+msgid "Blokbay account: %s"
+msgstr "Compte Blokbay : %s"
+
+#: includes/class-blokbay-donations-connect.php:568
+msgid "Open the Blokbay dashboard"
+msgstr "Ouvrir le tableau de bord Blokbay"
+
+#: includes/class-blokbay-donations-connect.php:572
+msgid "Connect with Blokbay in one click"
+msgstr "Connecte-toi à Blokbay en un clic"
+
+#: includes/class-blokbay-donations-connect.php:573
+msgid "Sign in to Blokbay (or create your account), confirm the wallet where you want to be paid and come back here: the keys and the payment notifications are set up for you. Nothing to copy."
+msgstr "Connecte-toi à Blokbay (ou crée ton compte), confirme le wallet sur lequel tu veux être payé et reviens ici : les clés et les notifications de paiement se configurent toutes seules. Rien à copier."
+
+#: includes/class-blokbay-donations-connect.php:577
+msgid "Or start with just a wallet"
+msgstr "Ou commence avec un simple wallet"
+
+#: includes/class-blokbay-donations-connect.php:578
+msgid "Enter the wallet address where you want to be paid and your email. Payments work right away and go straight to that wallet; we create your Blokbay account and email you the link to your dashboard."
+msgstr "Saisis l'adresse du wallet sur lequel tu veux être payé et ton email. Les paiements fonctionnent tout de suite et arrivent directement sur ce wallet ; nous créons ton compte Blokbay et t'envoyons par email le lien vers ton tableau de bord."
+
+#: includes/class-blokbay-donations-connect.php:579
+msgid "Wallet address (EVM: Ethereum, Polygon, BNB Chain, Base, Arbitrum)"
+msgstr "Adresse du wallet (EVM : Ethereum, Polygon, BNB Chain, Base, Arbitrum)"
+
+#: includes/class-blokbay-donations-connect.php:583
+msgid "Activate"
+msgstr "Activer"
+
+#: includes/class-blokbay-donations-connect.php:584
+msgid "Only the public address: Blokbay never asks for private keys or recovery phrases. Already have a Blokbay account? Use \"Connect with Blokbay\"."
+msgstr "Seulement l'adresse publique : Blokbay ne demande jamais de clés privées ni de phrases de récupération. Tu as déjà un compte Blokbay ? Utilise « Connect with Blokbay »."
+
+#: includes/class-blokbay-donations-connect.php:585
+msgid "No wallet yet? Create one in 2 minutes."
+msgstr "Pas encore de wallet ? Crées-en un en 2 minutes."
+
+#: includes/class-blokbay-donations-connect.php:585
+msgid "Do not use the deposit address of an exchange: use a wallet whose keys you hold."
+msgstr "N'utilise pas l'adresse de dépôt d'un exchange : utilise un wallet dont tu détiens les clés."
+
+#: includes/class-blokbay-donations-connect.php:585
+msgid "Which wallet to choose"
+msgstr "Quel wallet choisir"
+
+#: includes/class-blokbay-donations-connect.php:662
+msgid "Advanced settings: API keys (for developers)"
+msgstr "Réglages avancés : clés API (pour les développeurs)"
+
+#: includes/class-blokbay-donations-connect.php:671
+msgid "These fields are filled in automatically when you connect. Paste keys by hand only if you manage them yourself."
+msgstr "Ces champs se remplissent automatiquement lors de la connexion. Ne colle les clés à la main que si tu les gères toi-même."
+
+#: blocks/donate/block.json
+msgctxt "block keyword"
+msgid "crypto"
+msgstr "crypto"
+
+#: blocks/donate/block.json
+msgctxt "block keyword"
+msgid "bitcoin"
+msgstr "bitcoin"
+
+#: blocks/donate/block.json
+msgctxt "block keyword"
+msgid "usdt"
+msgstr "usdt"

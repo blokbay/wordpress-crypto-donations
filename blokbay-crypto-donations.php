@@ -3,7 +3,7 @@
  * Plugin Name:       Blokbay Crypto Donations
  * Plugin URI:        https://blokbay.com/crypto-payment-gateway
  * Description:       Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Blokbay
@@ -18,11 +18,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BLOKBAY_DONATIONS_VERSION', '1.0.1' );
+define( 'BLOKBAY_DONATIONS_VERSION', '1.1.0' );
 define( 'BLOKBAY_DONATIONS_FILE', __FILE__ );
 define( 'BLOKBAY_DONATIONS_DIR', __DIR__ );
 
 require_once __DIR__ . '/includes/class-blokbay-donations-api.php';
+require_once __DIR__ . '/includes/class-blokbay-donations-connect.php';
 require_once __DIR__ . '/includes/class-blokbay-donations-settings.php';
 require_once __DIR__ . '/includes/class-blokbay-donations-button.php';
 require_once __DIR__ . '/includes/class-blokbay-donations-give.php';
@@ -40,6 +41,22 @@ Blokbay_Donations_Settings::instance();
 Blokbay_Donations_Button::instance();
 Blokbay_Donations_Webhook::instance();
 Blokbay_Donations_Give::instance();
+
+/**
+ * One-click connection to Blokbay and status panel (settings page).
+ */
+function blokbay_donations_connect_init() {
+	Blokbay_Donations_Connect::init(
+		array(
+			'capability'   => 'manage_options',
+			'settings_url' => admin_url( 'options-general.php?page=' . Blokbay_Donations_Settings::PAGE ),
+			'webhook_url'  => Blokbay_Donations_Settings::webhook_url(),
+			'get'          => array( 'Blokbay_Donations_Settings', 'connection_settings' ),
+			'save'         => array( 'Blokbay_Donations_Settings', 'save_connection' ),
+		)
+	);
+}
+add_action( 'init', 'blokbay_donations_connect_init', 2 );
 
 /**
  * Adds a "Settings" link on the Plugins screen.

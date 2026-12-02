@@ -101,6 +101,36 @@ class Blokbay_Donations_Settings {
 	}
 
 	/**
+	 * Keys and API address for the one-click connection (Blokbay_Donations_Connect).
+	 *
+	 * @return array
+	 */
+	public static function connection_settings() {
+		return array(
+			'secret_key'     => self::get( 'secret_key' ),
+			'public_key'     => self::get( 'public_key' ),
+			'webhook_secret' => self::get( 'webhook_secret' ),
+			'base_url'       => self::get( 'base_url' ),
+		);
+	}
+
+	/**
+	 * Saves the keys received from the one-click connection; every other setting stays as it is.
+	 *
+	 * @param array $keys secret_key, public_key, webhook_secret.
+	 */
+	public static function save_connection( array $keys ) {
+		$all = get_option( self::OPTION, array() );
+		$all = array_merge( self::defaults(), is_array( $all ) ? $all : array() );
+		foreach ( array( 'secret_key', 'public_key', 'webhook_secret' ) as $name ) {
+			if ( isset( $keys[ $name ] ) ) {
+				$all[ $name ] = Blokbay_Donations_API::clean_key( $keys[ $name ] );
+			}
+		}
+		update_option( self::OPTION, $all );
+	}
+
+	/**
 	 * Adds the page under Settings.
 	 */
 	public function menu() {
@@ -208,6 +238,7 @@ class Blokbay_Donations_Settings {
 				);
 				?>
 			</p>
+			<?php echo Blokbay_Donations_Connect::settings_top( self::api() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built and escaped piece by piece in Blokbay_Donations_Connect (it contains form fields, which wp_kses_post would remove). ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( self::GROUP ); ?>
 				<h2><?php esc_html_e( 'Blokbay keys', 'blokbay-crypto-donations' ); ?></h2>

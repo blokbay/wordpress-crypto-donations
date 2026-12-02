@@ -21,7 +21,7 @@ Accept donations in USDT, USDC, ETH, Bitcoin and SOL on any WordPress site, paid
 | Donations | One-time (no recurring donations) |
 | Requirements | WordPress 6.6+, PHP 7.4+; GiveWP 3.x or 4.x for the gateway part |
 | License | GPL-2.0-or-later |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 
 ## FAQ
 **How do I add a crypto donation button to WordPress?**

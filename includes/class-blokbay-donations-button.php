@@ -367,7 +367,7 @@ class Blokbay_Donations_Button {
 				</p>
 			<?php endif; ?>
 			<p class="bbd-submit"><button type="submit"><?php echo esc_html( $button ); ?></button></p>
-			<p class="bbd-note"><?php esc_html_e( 'Pay with USDT, USDC, ETH, BTC or SOL from your wallet or an exchange. Your donation goes straight to our wallet.', 'blokbay-crypto-donations' ); ?></p>
+			<p class="bbd-note"><?php echo esc_html( Blokbay_Donations_Connect::only_my_coins( __( 'Pay with USDT, USDC, ETH, BTC or SOL from your wallet or an exchange. Your donation goes straight to our wallet.', 'blokbay-crypto-donations' ) ) ); ?></p>
 		</form>
 		<?php
 		return (string) ob_get_clean();

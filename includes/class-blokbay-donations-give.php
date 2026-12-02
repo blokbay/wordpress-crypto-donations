@@ -90,7 +90,7 @@ class Blokbay_Donations_Give {
 	 * @return string
 	 */
 	public static function description() {
-		return __( 'Donate in crypto: USDT, USDC, ETH, BTC or SOL, from your wallet or an exchange. You will continue on a secure payment page and come back here.', 'blokbay-crypto-donations' );
+		return Blokbay_Donations_Connect::only_my_coins( __( 'Donate in crypto: USDT, USDC, ETH, BTC or SOL, from your wallet or an exchange. You will continue on a secure payment page and come back here.', 'blokbay-crypto-donations' ) );
 	}
 
 	/**

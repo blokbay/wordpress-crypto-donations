@@ -118,6 +118,15 @@ class Blokbay_Donations_API {
 	}
 
 	/**
+	 * Reads the status of the account (GET /api/v1/account): yes/no flags and dates only, used by the status panel.
+	 *
+	 * @return array
+	 */
+	public function get_account() {
+		return $this->request( 'GET', '/api/v1/account' );
+	}
+
+	/**
 	 * Sends a request and decodes the JSON answer.
 	 *
 	 * @param string     $method          HTTP method.

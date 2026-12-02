@@ -19,8 +19,16 @@ if ( is_multisite() ) {
 	foreach ( $blokbay_donations_site_ids as $blokbay_donations_site_id ) {
 		switch_to_blog( (int) $blokbay_donations_site_id );
 		delete_option( 'blokbay_donations' );
+		delete_option( 'blokbay_donations_connected' );
+		delete_option( 'blokbay_donations_webhook_ok' );
+		delete_option( 'blokbay_donations_coins' );
+		delete_transient( 'blokbay_donations_connect_status' );
 		restore_current_blog();
 	}
 } else {
 	delete_option( 'blokbay_donations' );
+	delete_option( 'blokbay_donations_connected' );
+	delete_option( 'blokbay_donations_webhook_ok' );
+	delete_option( 'blokbay_donations_coins' );
+	delete_transient( 'blokbay_donations_connect_status' );
 }

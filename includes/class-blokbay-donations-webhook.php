@@ -71,6 +71,7 @@ class Blokbay_Donations_Webhook {
 		if ( '' !== $pk && ! hash_equals( $pk, $ev['account'] ) ) {
 			return array( 400, 'other account' );
 		}
+		Blokbay_Donations_Connect::webhook_seen();
 		if ( 'ping' === $ev['type'] ) {
 			return array( 200, 'pong' );
 		}
