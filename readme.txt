@@ -1,4 +1,4 @@
-=== Blokbay Crypto Donations ===
+=== Blokbay Crypto Donations – Decentralized USDT & USDC Payments ===
 Contributors: blokbay
 Tags: crypto donations, donate button, givewp, usdt, bitcoin
 Requires at least: 6.7
@@ -8,11 +8,11 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept crypto donations in WordPress: a donate button and a GiveWP gateway for USDT, USDC, ETH, BTC and SOL, paid straight to your wallet. 1% fee.
+Decentralized Crypto Payment Gateway for crypto donations: donate button and GiveWP gateway, USDT, USDC, ETH, BTC and SOL. 1% fee.
 
 == Description ==
 
-Blokbay Crypto Donations lets nonprofits, open source projects, creators and causes accept crypto donations on any WordPress site, in two ways:
+Decentralized Crypto Payment Gateway. Blokbay Crypto Donations lets nonprofits, open source projects, creators and causes accept crypto donations on any WordPress site, in two ways:
 
 * **Crypto donate button** (block and shortcode) for any WordPress site: suggested amounts, a custom amount, an optional purpose and a thank-you message. No donation plugin needed.
 * **GiveWP crypto gateway**: adds "Crypto (Blokbay)" to the payment methods of GiveWP, for forms built with the visual form builder and for the option-based forms.

@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Blokbay Crypto Donations
+ * Plugin Name:       Blokbay Crypto Donations – Decentralized USDT & USDC Payments
  * Plugin URI:        https://blokbay.com/crypto-payment-gateway
- * Description:       Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee.
+ * Description:       Decentralized Crypto Payment Gateway. Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee.
  * Version:           1.1.0
  * Requires at least: 6.7
  * Requires PHP:      7.4

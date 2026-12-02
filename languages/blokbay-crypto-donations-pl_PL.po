@@ -15,8 +15,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: blokbay-crypto-donations.php
-msgid "Blokbay Crypto Donations"
-msgstr "Blokbay Crypto Donations"
+msgid "Blokbay Crypto Donations – Decentralized USDT & USDC Payments"
+msgstr "Blokbay Crypto Donations – Decentralized USDT & USDC Payments"
 
 #. Plugin URI of the plugin
 #: blokbay-crypto-donations.php
@@ -381,8 +381,8 @@ msgstr "Nie udało się utworzyć płatności w krypto. Spróbuj ponownie lub wy
 
 #. Description of the plugin
 #: blokbay-crypto-donations.php
-msgid "Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee."
-msgstr "Przyjmuj darowizny w krypto w USDT, USDC, ETH, BTC i SOL: przycisk darowizny (shortcode i blok) dla każdej strony WordPress i bramka płatności dla GiveWP. Darowizny trafiają prosto do twojego portfela. Stała opłata 1%."
+msgid "Decentralized Crypto Payment Gateway. Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee."
+msgstr "Decentralized Crypto Payment Gateway. Przyjmuj darowizny w krypto w USDT, USDC, ETH, BTC i SOL: przycisk darowizny (shortcode i blok) dla każdej strony WordPress i bramka płatności dla GiveWP. Darowizny trafiają prosto do twojego portfela. Stała opłata 1%."
 
 #: blocks/donate/block.json
 msgctxt "block title"

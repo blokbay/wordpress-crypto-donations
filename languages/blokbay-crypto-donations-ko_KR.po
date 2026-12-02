@@ -15,8 +15,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: blokbay-crypto-donations.php
-msgid "Blokbay Crypto Donations"
-msgstr "Blokbay Crypto Donations"
+msgid "Blokbay Crypto Donations – Decentralized USDT & USDC Payments"
+msgstr "Blokbay Crypto Donations – Decentralized USDT & USDC Payments"
 
 #. Plugin URI of the plugin
 #: blokbay-crypto-donations.php
@@ -381,8 +381,8 @@ msgstr "암호화폐 결제를 만들 수 없습니다. 다시 시도하거나 �
 
 #. Description of the plugin
 #: blokbay-crypto-donations.php
-msgid "Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee."
-msgstr "USDT, USDC, ETH, BTC, SOL로 암호화폐 기부 받기: 모든 WordPress 사이트용 기부 버튼(쇼트코드와 블록)과 GiveWP용 결제 게이트웨이. 기부금은 지갑으로 바로 들어옵니다. 고정 수수료 1%."
+msgid "Decentralized Crypto Payment Gateway. Accept crypto donations in USDT, USDC, ETH, BTC and SOL: a donate button (shortcode and block) for any WordPress site and a payment gateway for GiveWP. Donations go straight to your wallet. Fixed 1% fee."
+msgstr "Decentralized Crypto Payment Gateway. USDT, USDC, ETH, BTC, SOL로 암호화폐 기부 받기: 모든 WordPress 사이트용 기부 버튼(쇼트코드와 블록)과 GiveWP용 결제 게이트웨이. 기부금은 지갑으로 바로 들어옵니다. 고정 수수료 1%."
 
 #: blocks/donate/block.json
 msgctxt "block title"

@@ -1,6 +1,6 @@
 {
   "name": "blokbay/wordpress-crypto-donations",
-  "description": "Crypto donations for WordPress and GiveWP by Blokbay, a decentralized crypto payment gateway: accept USDT, USDC, ETH, BTC and SOL straight to your own wallet.",
+  "description": "Decentralized Crypto Payment Gateway. Crypto donations for WordPress and GiveWP by Blokbay, a decentralized crypto payment gateway: accept USDT, USDC, ETH, BTC and SOL straight to your own wallet.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "homepage": "https://blokbay.com/crypto-payment-gateway/crypto-donations",
