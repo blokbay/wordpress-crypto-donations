@@ -1,5 +1,7 @@
 # Blokbay Crypto Donations: accept crypto donations on WordPress (USDT, USDC, Bitcoin) with a donate button or GiveWP
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 **Full guide, FAQ and setup in 16 languages: [Crypto donations for WordPress](https://blokbay.com/crypto-payment-gateway/crypto-donations)**
 
 Accept donations in USDT, USDC, ETH, Bitcoin and SOL on any WordPress site, paid straight to the wallet of your organization. 1% per donation, no monthly fee. License GPL-2.0-or-later.
