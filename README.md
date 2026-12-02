@@ -10,6 +10,14 @@ Accept donations in USDT, USDC, ETH, Bitcoin and SOL on any WordPress site, paid
 - **Donate button**: shortcode `[blokbay_donate]` or the *Crypto donate button* block. Suggested amounts, custom amount with minimum and maximum, fixed or selectable purpose, optional email, thank-you message on the same page.
 - **GiveWP gateway**: adds *Crypto (Blokbay)* to GiveWP donation forms, both the visual form builder (v3) and classic forms. The donation is completed by the signed webhook, with the transaction hash in the donation notes.
 
+## Test mode
+
+In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real donations on your site can also be completed without any payment. Turn it off before you go back to real sales.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
+
 ## Facts
 | | |
 |---|---|
@@ -44,6 +52,6 @@ Your organization. Donations go straight to your wallet; Blokbay never holds the
 2. Blokbay dashboard > **Payments on your site** (https://blokbay.com/dashboard/gateway): add your wallet addresses, create the **secret key**, copy the **public key** and the **webhook signing secret**.
 3. Settings > **Crypto donations**: paste the keys and save; set the webhook URL shown there in Blokbay.
 4. Add the block or the shortcode, or enable *Crypto (Blokbay)* in GiveWP.
-5. Make a small real donation to test (there is no test mode with fake money).
+5. Test it: in the Blokbay dashboard, under Payments on your site, turn on Test mode, make a donation and press "Simulate payment" on the payment page: no money moves. While test mode is on, real donations can also be completed without any payment, so turn it off before real sales.
 
 Docs: https://blokbay.com/docs/api · All plugins: https://blokbay.com/crypto-payment-gateway#plugins · Terms: https://blokbay.com/terms · Privacy: https://blokbay.com/privacy · Support: mail@blokbay.com

@@ -98,7 +98,7 @@ No data is sent to any other service, and the plugin does not collect usage stat
 4. In the Blokbay dashboard set the webhook URL shown on the settings page (`https://your-site/?blokbay-donations-listener=1`) and press "Send a test event".
 5. Donate button: add the "Crypto donate button" block or the `[blokbay_donate]` shortcode to a page.
 6. GiveWP: in Donations > Settings > Payment Gateways enable "Crypto (Blokbay)", then enable it in your forms.
-7. Make a small real donation (from the equivalent of 1 USD with stablecoins on Polygon or Base the network fee is a few cents). There is no test mode with fake money.
+7. Test it: in the Blokbay dashboard, under Payments on your site, turn on Test mode, make a donation and press "Simulate payment" on the payment page: no money moves. While test mode is on, real donations can also be completed without any payment, so turn it off before real sales.
 
 == Frequently Asked Questions ==
 
@@ -136,7 +136,11 @@ The form carries a WordPress nonce. If a cached page is older than the nonce lif
 
 = Is there a test mode? =
 
-There is no test mode with fake money, so that a test can never complete real donations. A real donation of 1 USD with USDC on Polygon or Base costs a few cents of network fee.
+Yes. In the Blokbay dashboard (https://blokbay.com/dashboard/gateway, "Payments on your site") turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real donations on your site can also be completed without any payment. Turn it off before you go back to real sales.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
 
 = Where do I get support? =
 
