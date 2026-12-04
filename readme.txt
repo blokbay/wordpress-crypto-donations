@@ -4,7 +4,7 @@ Tags: crypto donations, donate button, givewp, usdt, bitcoin
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,10 +75,14 @@ You remain responsible for your fundraising, for the use of the donations and fo
 
 == External services ==
 
-This plugin connects to the Blokbay payments service (https://blokbay.com), which is needed to create and confirm crypto payments. Nothing is sent until a visitor presses the donate button or chooses "Crypto (Blokbay)" in a GiveWP form.
+This plugin connects to the Blokbay payments service (https://blokbay.com), which is needed to create and confirm crypto payments. Nothing is sent until a visitor presses the donate button or chooses "Crypto (Blokbay)" in a GiveWP form, or until an administrator presses one of the buttons of the settings page described below.
 
 What is sent and when:
 
+* Opening the plugin settings page sends nothing. In the admin area the plugin contacts Blokbay only when an administrator presses one of the buttons below.
+* "Connect with Blokbay" (button in the settings): the plugin first asks `https://blokbay.com/api/v1/connect/status` whether the one-click connection is available (no site or user data is sent; the answer is cached for up to 6 hours). The browser is then sent to `https://blokbay.com/connect` with the address of the site, the address to come back to, the webhook address of the site, the platform name ("wp-donations"), the language of the administrator, a random state and a code challenge. After the administrator confirms on blokbay.com, the plugin sends the one-time code and its code verifier to `https://blokbay.com/api/v1/connect/token` and receives the API keys of the account, which it saves in the plugin settings.
+* "Start with just a wallet" (Activate button): the plugin sends to `https://blokbay.com/api/v1/connect/express` the address of the site, its webhook address, the platform name, the language, and the email and wallet address typed in the form. Blokbay creates an account for that email and answers with the API keys.
+* "Check connection" (button in the Status panel of the settings; it also runs once right after a successful "Connect with Blokbay" or "Activate"): the plugin asks `https://blokbay.com/api/v1/connect/status` (no data is sent) and `https://blokbay.com/api/v1/account` with your secret key. Blokbay answers with yes/no flags (wallet set, webhook set and its host name), the coins the account can receive and the amount and date of the last payment received. No customer data is sent. The answer is kept for one day to show the panel.
 * When a donor presses the donate button, the plugin sends to `https://blokbay.com/api/v1/payments`, with your secret key: the amount, the currency, a reference (`bbd-` followed by the id of the donation record), a description (the purpose, or "Donation to" and the site name), the email of the donor only if they typed one, the address of the page to come back to (it contains the id of the donation record and a random key) and the address of the same page for a cancelled payment, with an `Idempotency-Key` header. The donor is then redirected to the Blokbay payment page `https://blokbay.com/pay/<payment id>`.
 * When a donor chooses "Crypto (Blokbay)" in a GiveWP form, the plugin sends the same kind of request with the donation amount and currency, the reference `give-` followed by the donation id, a description with the form title, the email of the donor, the GiveWP return address (signed by GiveWP) and the cancel address, with an `Idempotency-Key` header built from the donation id, its purchase key and the amount.
 * When the donor comes back and the donation is not yet confirmed, the plugin asks `https://blokbay.com/api/v1/payments/<payment id>` for the payment status (no donor data is sent).
@@ -156,6 +160,11 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 
 == Changelog ==
 
+= 1.1.2 =
+* Privacy: opening the settings page no longer contacts Blokbay. The connection check runs only when you press "Check connection" (new button in the Status panel), "Connect with Blokbay" or "Activate".
+* Translations are no longer bundled in the plugin: WordPress loads them from translate.wordpress.org. The .pot file stays in /languages.
+* The "External services" section of this readme lists every request to blokbay.com, with what is sent and when.
+
 = 1.1.1 =
 * Security: only administrators can see and manage the crypto donations (donor names and emails).
 * Light limit on donations started from the same address: 5 every 10 minutes (`blokbay_donations_new_limit` filter). Behind Cloudflare or a local reverse proxy the real visitor address is used.
@@ -176,6 +185,9 @@ Use the support forum of this plugin or write to mail@blokbay.com.
 * First release: crypto donate button (block and shortcode) with suggested amounts, custom amount, purpose and thank-you message; GiveWP gateway for visual builder and option-based forms; signed webhooks; status check when the donor comes back; translations in 15 languages.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+The settings page makes no request to Blokbay until you press a button. Translations now come from translate.wordpress.org.
 
 = 1.1.1 =
 Security update: donations visible only to administrators, light limit on new donations, cleanup of unpaid donations.

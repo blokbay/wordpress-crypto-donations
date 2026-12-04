@@ -10,9 +10,11 @@
  * - "Just a wallet": the plugin sends the site address, an email and a wallet address (POST /api/v1/connect/express). Blokbay
  *   creates a new account for that email and answers with the keys.
  *
- * The buttons are shown only when Blokbay says the feature is on (GET /api/v1/connect/status, cached). Otherwise the settings
- * page shows the manual key fields, as before. The status panel reads GET /api/v1/account with the secret key (yes/no flags and
- * dates only).
+ * No request leaves the site when the settings page is opened (WordPress.org guideline 7): Blokbay is contacted only after an
+ * action of the administrator, that is "Connect with Blokbay" (GET /api/v1/connect/status, then the redirect), "Activate" of
+ * "Just a wallet", or "Check connection" (GET /api/v1/connect/status and GET /api/v1/account with the secret key: yes/no flags and
+ * dates only). The answers are cached and the settings page only reads the cache. The buttons are hidden only when the last answer
+ * of Blokbay said that the one-click connection is off; then the settings page shows the manual key fields, as before.
  *
  * @package Blokbay_Donations
  * @license GPL-2.0-or-later
@@ -32,6 +34,7 @@ final class Blokbay_Donations_Connect {
 	const CONNECTED_OPTION  = 'blokbay_donations_connected';
 	const WEBHOOK_OK_OPTION = 'blokbay_donations_webhook_ok';
 	const COINS_OPTION      = 'blokbay_donations_coins';
+	const ACCOUNT_TRANSIENT = 'blokbay_donations_account';
 
 	/**
 	 * How this plugin stores its settings: capability, settings_url, webhook_url, logo, get (callable returning secret_key,
@@ -54,6 +57,7 @@ final class Blokbay_Donations_Connect {
 		add_action( 'admin_post_blokbay_donations_connect_start', array( self::class, 'start' ) );
 		add_action( 'admin_post_blokbay_donations_connect', array( self::class, 'finish' ) );
 		add_action( 'admin_post_blokbay_donations_express', array( self::class, 'express' ) );
+		add_action( 'admin_post_blokbay_donations_check', array( self::class, 'check' ) );
 	}
 
 	/**
@@ -62,7 +66,7 @@ final class Blokbay_Donations_Connect {
 	 * @return array
 	 */
 	public static function option_names() {
-		return array( self::CONNECTED_OPTION, self::WEBHOOK_OK_OPTION, self::COINS_OPTION, '_transient_' . self::STATUS_TRANSIENT, '_transient_timeout_' . self::STATUS_TRANSIENT );
+		return array( self::CONNECTED_OPTION, self::WEBHOOK_OK_OPTION, self::COINS_OPTION, '_transient_' . self::STATUS_TRANSIENT, '_transient_timeout_' . self::STATUS_TRANSIENT, '_transient_' . self::ACCOUNT_TRANSIENT, '_transient_timeout_' . self::ACCOUNT_TRANSIENT );
 	}
 
 	/**
@@ -132,8 +136,17 @@ final class Blokbay_Donations_Connect {
 	}
 
 	/**
-	 * Asks Blokbay whether the one-click connection is on. The answer is cached (6 hours when on, 15 minutes when off or
-	 * unreachable) and only requested from the plugin settings page. No site data is sent.
+	 * Address of "Check connection" (nonce protected).
+	 *
+	 * @return string
+	 */
+	public static function check_url() {
+		return wp_nonce_url( admin_url( 'admin-post.php?action=blokbay_donations_check' ), self::NONCE );
+	}
+
+	/**
+	 * Last known answer of Blokbay about the one-click connection. It only reads the cache: no remote call. Before the first
+	 * answer the buttons are shown (Blokbay is asked when the administrator presses one of them).
 	 *
 	 * @return array{connect: bool, express: bool}
 	 */
@@ -143,6 +156,21 @@ final class Blokbay_Donations_Connect {
 		if ( is_array( $cached ) && isset( $cached['base'], $cached['connect'], $cached['express'] ) && $cached['base'] === $base ) {
 			return $cached;
 		}
+		return array(
+			'base'    => $base,
+			'connect' => true,
+			'express' => true,
+		);
+	}
+
+	/**
+	 * Asks Blokbay whether the one-click connection is on. Called only after an action of the administrator (a button), never
+	 * when a page is opened. No site data is sent. The answer is cached (6 hours when on, 15 minutes when off or unreachable).
+	 *
+	 * @return array{connect: bool, express: bool}
+	 */
+	private static function fetch_status() {
+		$base   = self::base_url();
 		$status = array(
 			'base'    => $base,
 			'connect' => false,
@@ -208,6 +236,10 @@ final class Blokbay_Donations_Connect {
 	public static function start() {
 		self::require_capability();
 		check_admin_referer( self::NONCE );
+		$on = self::fetch_status();
+		if ( empty( $on['connect'] ) ) {
+			self::back( 'failed' );
+		}
 		$base     = self::base_url();
 		$state    = wp_generate_password( 40, false );
 		$verifier = wp_generate_password( 64, false );
@@ -269,6 +301,7 @@ final class Blokbay_Donations_Connect {
 		if ( ! self::save_keys( $res, 'connect' ) ) {
 			self::back( 'failed' );
 		}
+		self::refresh();
 		self::back( 'connected' );
 	}
 
@@ -298,10 +331,61 @@ final class Blokbay_Donations_Connect {
 			)
 		);
 		if ( self::save_keys( $res, 'express' ) ) {
+			self::refresh();
 			self::back( 'activated' );
 		}
 		$error = isset( $res['error'] ) && is_string( $res['error'] ) ? sanitize_key( $res['error'] ) : '';
 		self::back( in_array( $error, array( 'account_exists', 'rate_limited', 'wallet', 'email', 'site' ), true ) ? $error : 'failed' );
+	}
+
+	/**
+	 * "Check connection": asks Blokbay, with the saved secret key, for the status of the account, then goes back to the settings.
+	 */
+	public static function check() {
+		self::require_capability();
+		check_admin_referer( self::NONCE );
+		self::refresh();
+		self::back( 'checked' );
+	}
+
+	/**
+	 * Reads from Blokbay the one-click status and, when a secret key is saved, the account (GET /api/v1/account), and caches
+	 * both for the settings page. Called only after an action of the administrator.
+	 */
+	private static function refresh() {
+		self::fetch_status();
+		$settings = self::settings();
+		$secret   = isset( $settings['secret_key'] ) ? (string) $settings['secret_key'] : '';
+		if ( '' === $secret ) {
+			delete_transient( self::ACCOUNT_TRANSIENT );
+			return;
+		}
+		$api = new Blokbay_Donations_API( $secret, self::base_url() );
+		$acc = $api->get_account();
+		set_transient(
+			self::ACCOUNT_TRANSIENT,
+			array(
+				'key' => hash( 'sha256', $secret ),
+				'acc' => is_array( $acc ) ? $acc : array(),
+			),
+			DAY_IN_SECONDS
+		);
+	}
+
+	/**
+	 * Account data of the last "Check connection" for the secret key saved now, or null when it was never checked (or the key
+	 * changed since).
+	 *
+	 * @return array|null
+	 */
+	private static function cached_account() {
+		$cache    = get_transient( self::ACCOUNT_TRANSIENT );
+		$settings = self::settings();
+		$secret   = isset( $settings['secret_key'] ) ? (string) $settings['secret_key'] : '';
+		if ( '' === $secret || ! is_array( $cache ) || ! isset( $cache['key'], $cache['acc'] ) || ! is_array( $cache['acc'] ) || ! hash_equals( (string) $cache['key'], hash( 'sha256', $secret ) ) ) {
+			return null;
+		}
+		return $cache['acc'];
 	}
 
 	/**
@@ -368,6 +452,7 @@ final class Blokbay_Donations_Connect {
 			false
 		);
 		delete_option( self::WEBHOOK_OK_OPTION );
+		delete_transient( self::ACCOUNT_TRANSIENT );
 		return true;
 	}
 
@@ -435,15 +520,20 @@ final class Blokbay_Donations_Connect {
 	}
 
 	/**
-	 * Status panel of the settings page: connection, wallet, payment notifications, last payment. The data come from
-	 * GET /api/v1/account (yes/no flags and dates, read with the secret key from the server) and from the last signed event
-	 * this site received. The coins the account can receive are saved for the default checkout description.
+	 * Status panel of the settings page: connection, wallet, payment notifications, last payment. The data come from the last
+	 * "Check connection" (GET /api/v1/account, yes/no flags and dates, read with the secret key from the server; cached) and from
+	 * the last signed event this site received. Opening the page makes no remote call: before the first check the panel only
+	 * shows the "Check connection" button. The coins the account can receive are saved for the default checkout description.
 	 *
-	 * @param Blokbay_API $api API client with the saved secret key.
+	 * @param Blokbay_Donations_API|null $api Not used any more (kept for the callers): the panel reads the cache.
 	 * @return string HTML.
 	 */
-	public static function status_panel( $api ) {
-		$acc    = $api->get_account();
+	public static function status_panel( $api = null ) {
+		unset( $api );
+		$acc = self::cached_account();
+		if ( null === $acc ) {
+			return self::panel( '', false );
+		}
 		$code   = isset( $acc['_code'] ) ? (int) $acc['_code'] : 0;
 		$status = get_transient( self::STATUS_TRANSIENT );
 		$again  = is_array( $status ) && ! empty( $status['connect'] ) ? self::start_url() : self::blokbay_url( '/dashboard/gateway#keys' );
@@ -453,7 +543,7 @@ final class Blokbay_Donations_Connect {
 			if ( 401 === $code ) {
 				$rows .= self::row( 'keys', false, __( 'Blokbay does not accept the saved secret key (it was replaced or mistyped): payments cannot be created.', 'blokbay-crypto-donations' ), __( 'Connect again', 'blokbay-crypto-donations' ), $again );
 			} else {
-				$rows .= self::row( 'keys', false, __( 'Blokbay could not be reached right now, so the status cannot be shown. Reload this page in a minute.', 'blokbay-crypto-donations' ) );
+				$rows .= self::row( 'keys', false, __( 'Blokbay could not be reached, so the status cannot be shown. Try again in a minute.', 'blokbay-crypto-donations' ) );
 			}
 			return self::panel( $rows, false );
 		}
@@ -503,18 +593,21 @@ final class Blokbay_Donations_Connect {
 	}
 
 	/**
-	 * Wraps the rows of the status panel, with the test payment button.
+	 * Wraps the rows of the status panel, with the "Check connection" button and the test payment button.
 	 *
-	 * @param string $rows   Rows.
+	 * @param string $rows   Rows (empty before the first check).
 	 * @param bool   $button True to show the test payment button.
 	 * @return string
 	 */
 	private static function panel( $rows, $button ) {
-		$html = '<div id="blokbay-status" style="background:#fff;border:1px solid #c3c4c7;padding:14px 20px;max-width:760px;margin:0 0 14px"><h3 style="margin:0 0 8px">' . esc_html__( 'Status', 'blokbay-crypto-donations' ) . '</h3><ul style="margin:0">' . $rows . '</ul>';
+		$html  = '<div id="blokbay-status" style="background:#fff;border:1px solid #c3c4c7;padding:14px 20px;max-width:760px;margin:0 0 14px"><h3 style="margin:0 0 8px">' . esc_html__( 'Status', 'blokbay-crypto-donations' ) . '</h3>';
+		$html .= $rows ? '<ul style="margin:0">' . $rows . '</ul>' : '';
+		$html .= '<p class="description" style="margin:8px 0 0">' . esc_html__( 'The plugin contacts blokbay.com only when you press a button: this one checks the saved keys and shows the status.', 'blokbay-crypto-donations' ) . '</p>';
+		$html .= '<p style="margin:12px 0 0"><a class="button" id="blokbay-check-button" href="' . esc_url( self::check_url() ) . '">' . esc_html__( 'Check connection', 'blokbay-crypto-donations' ) . '</a>';
 		if ( $button ) {
-			$html .= '<p style="margin:12px 0 0"><a class="button" id="blokbay-test-payment" href="' . esc_url( self::blokbay_url( '/dashboard/gateway#first-pay' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Make a 1 USD test payment', 'blokbay-crypto-donations' ) . '</a></p>';
+			$html .= ' <a class="button" id="blokbay-test-payment" href="' . esc_url( self::blokbay_url( '/dashboard/gateway#first-pay' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Make a 1 USD test payment', 'blokbay-crypto-donations' ) . '</a>';
 		}
-		return $html . '</div>';
+		return $html . '</p></div>';
 	}
 
 	/**
@@ -588,25 +681,25 @@ final class Blokbay_Donations_Connect {
 	}
 
 	/**
-	 * True when the last answer of Blokbay said that the one-click connection is on. It only reads the cached answer (no
+	 * True unless the last answer of Blokbay said that the one-click connection is off. It only reads the cached answer (no
 	 * remote call), so it can be used while the settings fields are built.
 	 *
 	 * @return bool
 	 */
 	public static function cached_on() {
-		$cached = get_transient( self::STATUS_TRANSIENT );
-		return is_array( $cached ) && ! empty( $cached['connect'] );
+		$status = self::status();
+		return ! empty( $status['connect'] );
 	}
 
 	/**
-	 * Top of the settings page: the status panel when a secret key is saved and, when Blokbay says the one-click connection
-	 * is on, the connection box (with the form of "Just a wallet" printed in the page footer). The remote calls happen only
-	 * here, when an administrator opens the settings of this plugin.
+	 * Top of the settings page: the status panel when a secret key is saved and, unless Blokbay said that the one-click
+	 * connection is off, the connection box (with the form of "Just a wallet" printed in the page footer). No remote call:
+	 * Blokbay is contacted only when the administrator presses a button.
 	 *
-	 * @param Blokbay_Donations_API $api API client with the saved secret key.
+	 * @param Blokbay_Donations_API|null $api Not used any more (kept for the callers).
 	 * @return string HTML, already escaped piece by piece (it contains form fields).
 	 */
-	public static function settings_top( $api ) {
+	public static function settings_top( $api = null ) {
 		$connected = self::connected();
 		$status    = self::status();
 		$html      = $connected ? wp_kses_post( self::status_panel( $api ) ) : '';

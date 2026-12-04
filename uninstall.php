@@ -23,6 +23,7 @@ if ( is_multisite() ) {
 		delete_option( 'blokbay_donations_webhook_ok' );
 		delete_option( 'blokbay_donations_coins' );
 		delete_transient( 'blokbay_donations_connect_status' );
+		delete_transient( 'blokbay_donations_account' );
 		restore_current_blog();
 	}
 } else {
@@ -31,4 +32,5 @@ if ( is_multisite() ) {
 	delete_option( 'blokbay_donations_webhook_ok' );
 	delete_option( 'blokbay_donations_coins' );
 	delete_transient( 'blokbay_donations_connect_status' );
+	delete_transient( 'blokbay_donations_account' );
 }

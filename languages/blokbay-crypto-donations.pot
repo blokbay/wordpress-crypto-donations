@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Blokbay Crypto Donations 1.1.0\n"
+"Project-Id-Version: Blokbay Crypto Donations – Decentralized USDT & USDC Payments 1.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blokbay-crypto-donations\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:08:55+00:00\n"
+"POT-Creation-Date: 2026-12-04T07:25:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: blokbay-crypto-donations\n"
@@ -39,387 +39,395 @@ msgstr ""
 msgid "https://blokbay.com"
 msgstr ""
 
-#: blokbay-crypto-donations.php:69
+#: blokbay-crypto-donations.php:61
 msgid "Settings"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:85
-#: includes/class-blokbay-donations-button.php:87
+#: includes/class-blokbay-donations-button.php:86
+#: includes/class-blokbay-donations-button.php:88
 #: includes/class-blokbay-donations-settings.php:139
 msgid "Crypto donations"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:86
+#: includes/class-blokbay-donations-button.php:87
 msgid "Crypto donation"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:88
+#: includes/class-blokbay-donations-button.php:89
 msgid "No crypto donations yet."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:128
+#: includes/class-blokbay-donations-button.php:140
 msgid "Donation settings"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:129
+#: includes/class-blokbay-donations-button.php:141
 msgid "Title"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:130
+#: includes/class-blokbay-donations-button.php:142
 msgid "Suggested amounts (comma separated)"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:131
+#: includes/class-blokbay-donations-button.php:143
 #: includes/class-blokbay-donations-settings.php:278
 msgid "Currency"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:132
+#: includes/class-blokbay-donations-button.php:144
 #: includes/class-blokbay-donations-settings.php:293
 msgid "Let donors type their own amount"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:133
+#: includes/class-blokbay-donations-button.php:145
 msgid "Purpose of the donation"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:134
+#: includes/class-blokbay-donations-button.php:146
 msgid "One purpose is shown as text. Several purposes, separated by commas, become a list the donor chooses from."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:135
+#: includes/class-blokbay-donations-button.php:147
 msgid "Button text"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:136
+#: includes/class-blokbay-donations-button.php:148
 msgid "Leave empty to use the value from Settings > Crypto donations."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:137
-#: includes/class-blokbay-donations-button.php:308
+#: includes/class-blokbay-donations-button.php:149
+#: includes/class-blokbay-donations-button.php:320
 msgid "Add your Blokbay keys in Settings > Crypto donations to receive donations."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:303
+#: includes/class-blokbay-donations-button.php:315
 msgid "The donation was not completed. You can try again whenever you like."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:312
+#: includes/class-blokbay-donations-button.php:324
 msgid "Donate in crypto"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:329
+#: includes/class-blokbay-donations-button.php:341
 msgid "Amount"
 msgstr ""
 
 #. translators: %s: currency code (USD, EUR...).
-#: includes/class-blokbay-donations-button.php:340
+#: includes/class-blokbay-donations-button.php:352
 #, php-format
 msgid "Other amount (%s)"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:348
-#: includes/class-blokbay-donations-button.php:760
+#: includes/class-blokbay-donations-button.php:360
+#: includes/class-blokbay-donations-button.php:896
 msgid "Purpose"
 msgstr ""
 
 #. translators: %s: purpose of the donation chosen by the site owner.
-#: includes/class-blokbay-donations-button.php:359
+#: includes/class-blokbay-donations-button.php:371
 #, php-format
 msgid "Purpose: %s"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:365
+#: includes/class-blokbay-donations-button.php:377
 msgid "Email (optional)"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:370
+#: includes/class-blokbay-donations-button.php:382
 msgid "Pay with USDT, USDC, ETH, BTC or SOL from your wallet or an exchange. Your donation goes straight to our wallet."
 msgstr ""
 
 #. translators: 1: minimum amount, 2: maximum amount.
-#: includes/class-blokbay-donations-button.php:390
+#: includes/class-blokbay-donations-button.php:402
 #, php-format
 msgid "Please choose an amount between %1$s and %2$s."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:394
+#: includes/class-blokbay-donations-button.php:406
 msgid "The page had expired. Please try again."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:396
+#: includes/class-blokbay-donations-button.php:408
 msgid "Too many attempts. Please wait a few minutes and try again."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:398
+#: includes/class-blokbay-donations-button.php:410
 msgid "The crypto payment could not be created. Please try again later."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:408
+#: includes/class-blokbay-donations-button.php:420
 msgid "The amount is too low: the minimum donation is the equivalent of 1 USD. Please choose a higher amount."
 msgstr ""
 
 #. translators: 1: amount with currency, 2: purpose (may be empty).
-#: includes/class-blokbay-donations-button.php:582
+#: includes/class-blokbay-donations-button.php:716
 #, php-format
 msgid "Donation %1$s %2$s"
 msgstr ""
 
 #. translators: %s: name of the site.
-#: includes/class-blokbay-donations-button.php:630
+#: includes/class-blokbay-donations-button.php:764
 #, php-format
 msgid "Donation to %s"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:735
+#: includes/class-blokbay-donations-button.php:871
 msgid "This donation was not paid in time and has expired. You can try again whenever you like."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:735
+#: includes/class-blokbay-donations-button.php:871
 msgid "Make a new donation"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:740
+#: includes/class-blokbay-donations-button.php:876
 msgid "Thank you for your donation!"
 msgstr ""
 
 #. translators: %s: donated amount with currency.
-#: includes/class-blokbay-donations-button.php:743
+#: includes/class-blokbay-donations-button.php:879
 #, php-format
 msgid "Your donation of %s has been received."
 msgstr ""
 
 #. translators: %s: donated amount with currency.
-#: includes/class-blokbay-donations-button.php:745
+#: includes/class-blokbay-donations-button.php:881
 #, php-format
 msgid "Your donation of %s is being confirmed on the blockchain. This can take a few minutes."
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:758
+#: includes/class-blokbay-donations-button.php:894
 msgid "Donation"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:759
-#: includes/class-blokbay-donations-connect.php:513
+#: includes/class-blokbay-donations-button.php:895
+#: includes/class-blokbay-donations-connect.php:603
 msgid "Status"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:761
-#: includes/class-blokbay-donations-connect.php:581
+#: includes/class-blokbay-donations-button.php:897
+#: includes/class-blokbay-donations-connect.php:674
 msgid "Email"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:762
+#: includes/class-blokbay-donations-button.php:898
 msgid "Transaction"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:763
+#: includes/class-blokbay-donations-button.php:899
 msgid "Date"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:777
+#: includes/class-blokbay-donations-button.php:913
 msgid "Waiting for payment"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:778
+#: includes/class-blokbay-donations-button.php:914
 msgid "Paid"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:779
+#: includes/class-blokbay-donations-button.php:915
 msgid "Not paid in time"
 msgstr ""
 
-#: includes/class-blokbay-donations-button.php:780
+#: includes/class-blokbay-donations-button.php:916
 msgid "Check in the Blokbay dashboard"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:176
+#: includes/class-blokbay-donations-connect.php:204
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:430
+#: includes/class-blokbay-donations-connect.php:515
 msgid "OK:"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:430
+#: includes/class-blokbay-donations-connect.php:515
 msgid "To do:"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:454
+#: includes/class-blokbay-donations-connect.php:544
 msgid "Blokbay does not accept the saved secret key (it was replaced or mistyped): payments cannot be created."
 msgstr ""
 
 #. translators: %s: host name of another site.
-#: includes/class-blokbay-donations-connect.php:454
-#: includes/class-blokbay-donations-connect.php:482
-#: includes/class-blokbay-donations-connect.php:485
-#: includes/class-blokbay-donations-connect.php:569
+#: includes/class-blokbay-donations-connect.php:544
+#: includes/class-blokbay-donations-connect.php:572
+#: includes/class-blokbay-donations-connect.php:575
+#: includes/class-blokbay-donations-connect.php:662
 msgid "Connect again"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:456
-msgid "Blokbay could not be reached right now, so the status cannot be shown. Reload this page in a minute."
+#: includes/class-blokbay-donations-connect.php:546
+msgid "Blokbay could not be reached, so the status cannot be shown. Try again in a minute."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:460
+#: includes/class-blokbay-donations-connect.php:550
 msgid "Connected: the API keys are valid."
 msgstr ""
 
 #. translators: %s: list of coins, for example "USDT, USDC, ETH".
-#: includes/class-blokbay-donations-connect.php:471
+#: includes/class-blokbay-donations-connect.php:561
 #, php-format
 msgid "Wallet set: your customers can pay with %s."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:473
+#: includes/class-blokbay-donations-connect.php:563
 msgid "No wallet address yet: customers cannot pay until you add the address where you want to be paid."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:473
+#: includes/class-blokbay-donations-connect.php:563
 msgid "Add your wallet"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:482
+#: includes/class-blokbay-donations-connect.php:572
 msgid "Payment notifications are not set up: Blokbay does not know the address of this site, so payments are confirmed only when the customer comes back."
 msgstr ""
 
 #. translators: %s: host name of another site.
-#: includes/class-blokbay-donations-connect.php:485
+#: includes/class-blokbay-donations-connect.php:575
 #, php-format
 msgid "Payment notifications go to another site (%s), not to this site."
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/class-blokbay-donations-connect.php:488
+#: includes/class-blokbay-donations-connect.php:578
 #, php-format
 msgid "Payment notifications work: last event received on %s."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:490
+#: includes/class-blokbay-donations-connect.php:580
 msgid "No payment notification has reached this site yet. Send a test event from your Blokbay dashboard and reload this page."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:490
+#: includes/class-blokbay-donations-connect.php:580
 msgid "Send a test event"
 msgstr ""
 
 #. translators: 1: amount, 2: currency, 3: date and time.
-#: includes/class-blokbay-donations-connect.php:498
+#: includes/class-blokbay-donations-connect.php:588
 #, php-format
 msgid "Last payment received: %1$s %2$s on %3$s."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:500
+#: includes/class-blokbay-donations-connect.php:590
 msgid "No payment received yet. Make a real test payment of 1 USD and watch it arrive in your wallet."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:515
+#: includes/class-blokbay-donations-connect.php:605
+msgid "The plugin contacts blokbay.com only when you press a button: this one checks the saved keys and shows the status."
+msgstr ""
+
+#: includes/class-blokbay-donations-connect.php:606
+msgid "Check connection"
+msgstr ""
+
+#: includes/class-blokbay-donations-connect.php:608
 msgid "Make a 1 USD test payment"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:528
+#: includes/class-blokbay-donations-connect.php:621
 msgid "Your site is connected to Blokbay: the keys and the payment notifications are set up."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:529
+#: includes/class-blokbay-donations-connect.php:622
 msgid "Crypto payments are active and go straight to your wallet. We created your Blokbay account: check your inbox to open your dashboard."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:530
+#: includes/class-blokbay-donations-connect.php:623
 msgid "The connection was cancelled. Nothing was changed."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:531
+#: includes/class-blokbay-donations-connect.php:624
 msgid "The connection could not be verified (it expired or was started in another browser). Click the button again."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:532
+#: includes/class-blokbay-donations-connect.php:625
 msgid "Blokbay could not complete the connection. Try again in a minute, or paste your API keys in the advanced settings."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:533
+#: includes/class-blokbay-donations-connect.php:626
 msgid "This email already has a Blokbay account. Use \"Connect with Blokbay\" to connect this site to it."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:534
+#: includes/class-blokbay-donations-connect.php:627
 msgid "Too many activations from here right now. Use \"Connect with Blokbay\" instead, or try again later."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:535
+#: includes/class-blokbay-donations-connect.php:628
 msgid "The wallet address is not valid: paste an EVM address (0x followed by 40 characters)."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:536
+#: includes/class-blokbay-donations-connect.php:629
 msgid "Enter a valid email address."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:537
+#: includes/class-blokbay-donations-connect.php:630
 msgid "One-click activation needs a public https address for this site. Paste your API keys in the advanced settings instead."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:559
+#: includes/class-blokbay-donations-connect.php:652
 msgid "Connect with Blokbay"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:563
+#: includes/class-blokbay-donations-connect.php:656
 msgid "Connected to Blokbay"
 msgstr ""
 
 #. translators: %s: email address of the Blokbay account.
-#: includes/class-blokbay-donations-connect.php:566
+#: includes/class-blokbay-donations-connect.php:659
 #, php-format
 msgid "Blokbay account: %s"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:568
+#: includes/class-blokbay-donations-connect.php:661
 msgid "Open the Blokbay dashboard"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:572
+#: includes/class-blokbay-donations-connect.php:665
 msgid "Connect with Blokbay in one click"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:573
+#: includes/class-blokbay-donations-connect.php:666
 msgid "Sign in to Blokbay (or create your account), confirm the wallet where you want to be paid and come back here: the keys and the payment notifications are set up for you. Nothing to copy."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:577
+#: includes/class-blokbay-donations-connect.php:670
 msgid "Or start with just a wallet"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:578
+#: includes/class-blokbay-donations-connect.php:671
 msgid "Enter the wallet address where you want to be paid and your email. Payments work right away and go straight to that wallet; we create your Blokbay account and email you the link to your dashboard."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:579
+#: includes/class-blokbay-donations-connect.php:672
 msgid "Wallet address (EVM: Ethereum, Polygon, BNB Chain, Base, Arbitrum)"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:583
+#: includes/class-blokbay-donations-connect.php:676
 msgid "Activate"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:584
+#: includes/class-blokbay-donations-connect.php:677
 msgid "Only the public address: Blokbay never asks for private keys or recovery phrases. Already have a Blokbay account? Use \"Connect with Blokbay\"."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:585
+#: includes/class-blokbay-donations-connect.php:678
 msgid "No wallet yet? Create one in 2 minutes."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:585
+#: includes/class-blokbay-donations-connect.php:678
 msgid "Do not use the deposit address of an exchange: use a wallet whose keys you hold."
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:585
+#: includes/class-blokbay-donations-connect.php:678
 msgid "Which wallet to choose"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:662
+#: includes/class-blokbay-donations-connect.php:755
 msgid "Advanced settings: API keys (for developers)"
 msgstr ""
 
-#: includes/class-blokbay-donations-connect.php:671
+#: includes/class-blokbay-donations-connect.php:764
 msgid "These fields are filled in automatically when you connect. Paste keys by hand only if you manage them yourself."
 msgstr ""
 
