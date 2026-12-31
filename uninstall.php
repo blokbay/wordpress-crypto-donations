@@ -34,3 +34,6 @@ if ( is_multisite() ) {
 	delete_transient( 'blokbay_donations_connect_status' );
 	delete_transient( 'blokbay_donations_account' );
 }
+
+require_once __DIR__ . '/includes/class-blokbay-donations-chat.php';
+Blokbay_Donations_Chat::uninstall( WP_UNINSTALL_PLUGIN );

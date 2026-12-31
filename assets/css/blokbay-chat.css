@@ -1,0 +1,25 @@
+/* Blokbay Chat button. The fonts are those of the theme: nothing is loaded from other servers. */
+.blokbay-chat-button-float{position:fixed;z-index:990;bottom:calc(var(--blokbay-chat-button-bottom,20px) + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);margin:0;padding:0}
+.blokbay-chat-button-float--right{right:calc(16px + env(safe-area-inset-right,0px))}
+.blokbay-chat-button-float--left{left:calc(16px + env(safe-area-inset-left,0px))}
+.blokbay-chat-button-float a.blokbay-chat-button{box-shadow:0 6px 22px rgba(0,0,0,.24)}
+
+a.blokbay-chat-button,a.blokbay-chat-button:visited{display:inline-flex;align-items:center;gap:11px;box-sizing:border-box;max-width:100%;min-height:48px;padding:9px 20px 9px 16px;border:1px solid #c8a96e;border-radius:28px;font-size:16px;line-height:1.25;font-weight:500;letter-spacing:normal;text-align:start;text-transform:none;text-decoration:none}
+a.blokbay-chat-button--dark,a.blokbay-chat-button--dark:visited{background:#080807;color:#f1ece1}
+a.blokbay-chat-button--light,a.blokbay-chat-button--light:visited{background:#fffdf8;color:#17130a}
+a.blokbay-chat-button:hover,a.blokbay-chat-button:active{text-decoration:none}
+a.blokbay-chat-button--dark:hover,a.blokbay-chat-button--dark:active,a.blokbay-chat-button--dark:focus{background:#1c1b17;color:#fff}
+a.blokbay-chat-button--light:hover,a.blokbay-chat-button--light:active,a.blokbay-chat-button--light:focus{background:#f4ecda;color:#17130a}
+a.blokbay-chat-button:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px #17130a}
+.blokbay-chat-button__icon{flex:none;width:22px;height:22px}
+.blokbay-chat-button--dark .blokbay-chat-button__icon{color:#c8a96e}
+.blokbay-chat-button--light .blokbay-chat-button__icon{color:#7a5c1e}
+.blokbay-chat-button__text{display:block;min-width:0}
+.blokbay-chat-button__label,.blokbay-chat-button__note{display:block;overflow-wrap:anywhere}
+.blokbay-chat-button__note{margin-top:1px;font-size:12.5px;font-weight:400}
+.blokbay-chat-button--dark .blokbay-chat-button__note{color:#cfc7b5}
+.blokbay-chat-button--light .blokbay-chat-button__note{color:#5b523f}
+.blokbay-chat-button__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+@media (forced-colors:active){a.blokbay-chat-button:focus-visible{outline-color:Highlight}}
+@media print{.blokbay-chat-button-float{display:none}}

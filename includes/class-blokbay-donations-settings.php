@@ -239,6 +239,7 @@ class Blokbay_Donations_Settings {
 				?>
 			</p>
 			<?php echo Blokbay_Donations_Connect::settings_top( self::api() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built and escaped piece by piece in Blokbay_Donations_Connect (it contains form fields, which wp_kses_post would remove). ?>
+			<?php blokbay_donations_chat_row(); ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( self::GROUP ); ?>
 				<h2><?php esc_html_e( 'Blokbay keys', 'blokbay-crypto-donations' ); ?></h2>

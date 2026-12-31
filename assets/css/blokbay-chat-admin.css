@@ -1,0 +1,7 @@
+.blokbay-chat-button-admin{max-width:860px}
+.blokbay-chat-button-admin__lead{max-width:680px;font-size:14px}
+.blokbay-chat-button-admin__card{margin:18px 0 8px;padding:6px 22px 14px;background:#fff;border:1px solid #c3c4c7;border-left:4px solid #c8a96e}
+.blokbay-chat-button-admin__card ul{margin-left:1.4em;list-style:disc}
+.blokbay-chat-button-admin__pages{max-width:420px;max-height:190px;margin-top:14px;padding:8px 12px;overflow:auto;background:#fff;border:1px solid #c3c4c7}
+.blokbay-chat-button-admin__pages legend{float:left;width:100%;margin-bottom:6px;font-weight:600}
+.blokbay-chat-button-admin .blokbay-chat-button-admin__pages label{display:block;clear:both;padding:2px 0}

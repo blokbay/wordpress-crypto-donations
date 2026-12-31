@@ -29,7 +29,10 @@ A real payment of 1 USD with USDC on Polygon or Base also stays available, for a
 | Donations | One-time (no recurring donations) |
 | Requirements | WordPress 6.6+, PHP 7.4+; GiveWP 3.x or 4.x for the gateway part |
 | License | GPL-2.0-or-later |
-| Version | 1.1.2 |
+| Version | 1.2.0 |
+
+## Optional chat button (since 1.2.0)
+Off by default. In **Settings > Blokbay Chat** write your @nickname and turn the button on: your site shows a plain link that opens an end-to-end encrypted chat with you on [Blokbay Chat](https://chat.blokbay.com/). You and your donors sign in with a crypto wallet such as MetaMask: no password, no email, no phone number. No script and no request from your site; never on pages with a donation form.
 
 ## FAQ
 **How do I add a crypto donation button to WordPress?**

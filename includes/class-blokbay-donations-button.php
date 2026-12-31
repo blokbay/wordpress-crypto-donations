@@ -45,6 +45,13 @@ class Blokbay_Donations_Button {
 	public $api_override = null;
 
 	/**
+	 * Whether a donate button was printed on this page.
+	 *
+	 * @var bool
+	 */
+	private static $printed = false;
+
+	/**
 	 * True once a thank-you message was printed on this page (several buttons on one page show it once).
 	 *
 	 * @var bool
@@ -73,6 +80,33 @@ class Blokbay_Donations_Button {
 		add_action( 'admin_post_nopriv_' . self::ACTION, array( $this, 'handle_form' ) );
 		add_filter( 'manage_' . self::CPT . '_posts_columns', array( $this, 'columns' ) );
 		add_action( 'manage_' . self::CPT . '_posts_custom_column', array( $this, 'column' ), 10, 2 );
+	}
+
+	/**
+	 * Whether the page being shown has a donation form, of this plugin or of GiveWP: the optional chat button never goes over it.
+	 *
+	 * @param bool $is_checkout Whether the page is already known to be a checkout.
+	 * @return bool
+	 */
+	public static function has_form( $is_checkout ) {
+		if ( $is_checkout || self::$printed || is_singular( 'give_forms' ) ) {
+			return true;
+		}
+		$post = is_singular() ? get_post() : null;
+		if ( ! $post ) {
+			return false;
+		}
+		foreach ( array( 'blokbay_donate', 'give_form', 'givewp_campaign_form' ) as $shortcode ) {
+			if ( has_shortcode( $post->post_content, $shortcode ) ) {
+				return true;
+			}
+		}
+		foreach ( array( 'blokbay/donate-button', 'give/donation-form', 'givewp/donation-form', 'givewp/campaign-form', 'givewp/campaign-donate-button' ) as $block ) {
+			if ( has_block( $block, $post ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -299,7 +333,8 @@ class Blokbay_Donations_Button {
 	 */
 	public function render( array $atts ) {
 		wp_enqueue_style( 'blokbay-donations' );
-		$cfg = self::config( $atts );
+		self::$printed = true;
+		$cfg           = self::config( $atts );
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- return from the payment page: only shows a message, the donation is identified by its id and secret key.
 		if ( ! $this->thanked && isset( $_GET['bbd_thanks'], $_GET['bbd_key'] ) ) {
 			$thanks = $this->thank_you( absint( wp_unslash( $_GET['bbd_thanks'] ) ), sanitize_text_field( wp_unslash( $_GET['bbd_key'] ) ) );
